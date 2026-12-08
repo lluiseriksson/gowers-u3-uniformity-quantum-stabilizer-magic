@@ -109,10 +109,10 @@ def make_fig1():
     ax2.scatter([8], [math.log2(32 / 11)], color="#9333ea", marker="s", s=58, zorder=7,
                 label=r"$\mathrm{CCZ}$ ($n=3$, exact $11/32$)")
     ax2.scatter([16], [math.log2(64 / 19)], color="#ea580c", marker="^", s=64, zorder=7,
-                label=r"$n=4$ Walsh ceiling $\log_2(64/19)$")
+                label=r"$n=4$ per-shift Walsh floor $\log_2(64/19)$")
     ax2.scatter([16, 32, 64], [math.log2(32 / 11), math.log2(128 / 23), math.log2(4096 / 379)],
                 color="#475569", marker="x", s=46, lw=1.6, zorder=7,
-                label=r"Inverse $\mathrm{Tr}(x^{-1})$ on $\mathbb{F}_2^n$")
+                label=r"$\mathrm{Tr}(x^{-1})$ ($n=4$ exact global max $\log_2(32/11)$)")
 
     ax2.set_xscale("log", base=2)
     ax2.set_xticks([4, 8, 16, 32, 64])

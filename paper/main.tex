@@ -62,7 +62,7 @@ First, splitting the Weyl--Heisenberg fourth-moment sum into diagonal ($a = 0$) 
 \]
 where $P(\ket{\phi}) = \sum_{x \in G}\abs{\phi(x)}^4 = 2^{-H_2(\ket{\phi})}$.
 This strictly sharpens the Gowers monotonicity bound $2^{-M_2} \ge P^2$ by exactly $\frac{2(1-P)^2}{d-1}$, recovers Zauner's SIC-POVM ceiling $\Xi_G \ge \frac{2}{d+1}$ at the unique vertex $P^* = \frac{2}{d+1}$ without invoking $2$-design projectors, and enforces an unavoidable flat-phase barrier $\Xi_G \ge \frac{2d-1}{d^2}$ on all constant-modulus states.
-Second, we prove that Alltop cubic phase states $\frac{1}{\sqrt{p}}\sum_{x \in \F_p}\omega^{x^3}\ket{x}$ ($p \ge 5$ prime) saturate the flat-phase barrier identically, whereas real Boolean phase states $2^{-n/2}\sum_{x \in \F_2^n}(-1)^{f(x)}\ket{x}$ on $n$ qubits obey a stricter universal barrier $\Xi_{2^n} \ge \frac{3\cdot 2^n - 2}{2^{2n}}$ (a permanent $\log_2(3/2)$ bit penalty) saturated at $n = 3$ by the canonical $\ket{\mathrm{CCZ}}$ state ($\Xi_8 = 11/32$), while every even $n \ge 4$ suffers a strict Walsh integrality obstruction ($\Xi_{16} \ge 19/64 > 23/128$ at $n = 4$).
+Second, we prove that Alltop cubic phase states $\frac{1}{\sqrt{p}}\sum_{x \in \F_p}\omega^{x^3}\ket{x}$ ($p \ge 5$ prime) saturate the flat-phase barrier identically, whereas real Boolean phase states $2^{-n/2}\sum_{x \in \F_2^n}(-1)^{f(x)}\ket{x}$ on $n$ qubits obey a stricter universal barrier $\Xi_{2^n} \ge \frac{3\cdot 2^n - 2}{2^{2n}}$ (a permanent $\log_2(3/2)$ bit penalty) saturated at $n = 3$ by the canonical $\ket{\mathrm{CCZ}}$ state ($\Xi_8 = 11/32$), while every even $n \ge 4$ suffers a strict Walsh integrality obstruction (yielding the per-shift floor $\Xi_{16} \ge 19/64$ and the exact global $4$-qubit Boolean minimum $\min_{f}\Xi_{16}(\ket{\psi_f}) = 11/32$, proving that no $4$-qubit Boolean phase state surpasses the $3$-qubit $\ket{\mathrm{CCZ}}$ magic).
 Third, for uniform binary support states $\ket{\Phi_S} = \abs{S}^{-1/2}\sum_{x \in S}\ket{x}$ ($r = \abs{S}$), we prove a characteristic dichotomy: $C_3^G(S) \ge r(3r - 2)$ in any finite abelian group $G$ (equality iff $S$ is Sidon) versus $C_3^{\F_2^n}(S) \ge r(7r - 6)$ on $n$-qubit spaces (equality iff $S$ is an $\F_2^n$-Sidon set), a $\log_2(7/3)$ bit characteristic-$2$ penalty; in contrast, planar Singer difference sets in $\PG(2, q)$ ($d = q^2 + q + 1$, $r = q + 1$) approach the universal quantum SIC ceiling within strictly less than $\log_2(3/2) \approx 0.585$ bits using purely $\{0,1\}$ amplitudes.
 Fourth, we derive exact closed-form $U^3$ cube polynomials for cyclic intervals $C_3^{\Z_d}(I_r) = \frac{r^2(r^2+2)}{3}$ ($1 \le r \le \lfloor(d+1)/2\rfloor$, ceiling $\log_2 3$ bits) and full complements $C_3^{\Z_d}(\Z_d \setminus \{0\}) = (d-1)(d^3 - 7d^2 + 21d - 23) + 2\cdot\mathbf{1}_{2 \mid d}$ ($d \ge 3$), proving $M_2(\ket{\Phi_{\Z_d \setminus \{0\}}}) \sim \frac{4}{d\ln 2}$ and resolving the flat-spectrum non-divisor decay question left open in~\cite{eriksson2026conway}.
 All identities and finite-dimensional verifications are backed by a standalone zero-import Lean~4.36.0 formalization (32 theorems, zero \texttt{Classical.choice}) and an AST-audited zero-float exact-$\Q$ / $\Z[\zeta_p]$ suite.
@@ -79,9 +79,9 @@ Among computable magic monotones, the $2$-R\'enyi stabilizer entropy $M_2(\ket{\
 where $G$ is a finite abelian group of order $d = \abs{G}$ (such as $\Z_d$ for a $d$-level qudit or $\F_2^n$ for $n$ qubits) and $\{W(a,\chi)\}$ are the associated discrete Weyl--Heisenberg displacement operators.
 
 In additive combinatorics, Gowers~\cite{gowers2001} introduced the uniformity norms $\norm{f}_{U^k(G)}$ to quantify pseudorandomness against degree-$(k-1)$ polynomial phase correlations~\cite{taovu2006}.
-In particular, $\norm{f}_{U^3(G)}^8$ counts weighted $3$-dimensional additive cubes $\{x + \varepsilon \cdot h : \varepsilon \in \{0,1\}^3\}$ in $G$, and vanishes on no function with non-trivial quadratic phase correlation---precisely the discrete analogue of stabilizer states in Gross's discrete Hudson theorem~\cite{gross2006}.
+In particular, $\norm{f}_{U^3(G)}^8$ counts weighted $3$-dimensional additive cubes $\{x + \varepsilon \cdot h : \varepsilon \in \{0,1\}^3\}$ in $G$, and captures quadratic phase structure---the discrete analogue of stabilizer states in Gross's discrete Hudson theorem~\cite{gross2006}, whose connection to Pauli fourth moments and stabilizer property testing on qubits was highlighted by Gross, Nezami, and Walter~\cite{gross2021}.
 
-In this paper we make this correspondence exact, quantitative, and operationally productive across arbitrary finite abelian groups $G$:
+In this paper we develop this bridge uniformly across arbitrary finite abelian groups $G$ and bipartite Schmidt-diagonal states, turning the Gowers $U^3$ representation into sharp quantitative ceilings and exact closed-form magic laws:
 \begin{itemize}
   \item \textbf{Exact $U^3$--Magic Identity \& Zauner Stability Parabola (Section~\ref{sec:zauner}):}
   Theorem~\ref{thm:u3-parabola} proves $\Xi_G(\ket{\psi}) = d^4 \norm{\psi}_{U^3(G)}^8$ for every pure state $\ket{\psi} \in \C^G$ and every bipartite Schmidt-diagonal state $\ket{\Psi} = \sum_{x \in G}\psi(x)\ket{x,x} \in \C^G \otimes \C^G$.
@@ -95,7 +95,7 @@ In this paper we make this correspondence exact, quantitative, and operationally
   \item \textbf{Exact Phase Saturators: Alltop Cubics, $\mathrm{CCZ}$, and Even-$n$ Walsh Integrality (Section~\ref{sec:phase}):}
   Theorem~\ref{thm:phase-barriers} shows that Alltop's cubic phase states $\frac{1}{\sqrt{p}}\sum_{x \in \F_p} \omega^{x^3}\ket{x}$~\cite{alltop1980} saturate the complex flat-phase barrier $\frac{2p-1}{p^2}$ identically for every prime $p \ge 5$, approaching the SIC ceiling within $\frac{1}{2p\ln 2} + O(p^{-2})$ bits.
   In contrast, on $n$-qubit spaces ($G = \F_2^n$), any real Boolean phase state $2^{-n/2}\sum_{x \in \F_2^n}(-1)^{f(x)}\ket{x}$ annihilates half of all off-diagonal Pauli expectations ($a \cdot b = 1$), tightening the barrier to $\Xi_{2^n}(\ket{\psi_f}) \ge \frac{3\cdot 2^n - 2}{2^{2n}}$ (an irreducible asymptotic loss of $\log_2(3/2) \approx 0.585$ bits).
-  At $n = 3$ qubits, the canonical $\ket{\mathrm{CCZ}}$ state ($f(x) = x_0 x_1 x_2$) saturates this Boolean barrier identically at $\Xi_8 = 11/32$, whereas for every even $n = 2m \ge 4$ a discrete Walsh integrality obstruction strictly blocks saturation ($\Xi_{16}(\ket{\psi_f}) \ge 19/64 > 23/128$ at $n = 4$ for every Boolean function $f$ of arbitrary algebraic degree).
+  At $n = 3$ qubits, the canonical $\ket{\mathrm{CCZ}}$ state ($f(x) = x_0 x_1 x_2$) saturates this Boolean barrier identically at $\Xi_8 = 11/32$, whereas for every even $n = 2m \ge 4$ a discrete Walsh integrality obstruction strictly blocks saturation: at $n = 4$ qubits it yields the per-shift floor $\Xi_{16}(\ket{\psi_f}) \ge 19/64 > 23/128$ and, combined with algebraic-degree classification, proves the exact global $4$-qubit Boolean minimum $\min_{f : \F_2^4 \to \F_2} \Xi_{16}(\ket{\psi_f}) = 11/32 = \Xi_8(\ket{\mathrm{CCZ}})$.
 
   \item \textbf{Characteristic-Odd vs.\ Characteristic-$2$ Sidon--Singer Ceilings (Section~\ref{sec:sidon}):}
   For uniform $\{0,1\}$-amplitude support states $\ket{\Phi_S} = r^{-1/2}\sum_{x \in S}\ket{x}$ ($r = \abs{S}$), $\Xi_G(\ket{\Phi_S}) = C_3^G(S)/r^4$, where $C_3^G(S) = \sum_{a \in G} E_G(S \cap (S - a))$ counts Gowers $U^3$ cubes inside $S$.
@@ -224,19 +224,19 @@ Dividing by $d(d - 1)$ yields the left-hand side of~\eqref{eq:zauner-parabola}, 
 which divides by $d - 1$ to produce the right-hand side of~\eqref{eq:zauner-parabola}.
 
 \emph{Part (c).} Subtracting $P^2$ directly gives $\frac{(d+1)P^2 - 4P + 2 - (d-1)P^2}{d-1} = \frac{2(1 - P)^2}{d - 1} \ge 0$.
-Since the Fourier transform $F \in \Cliff(G)$ satisfies $P(F\ket{\psi}) = d^{-2}\sum_{\chi}\abs{\widehat{\psi}(\chi)}^4 = d^2\norm{\psi}_{U^2(G)}^4$, the Gowers monotonicity inequality $\norm{\psi}_{U^2} \le \norm{\psi}_{U^3}$ is precisely $\Xi_G(\ket{\psi}) \ge P(F\ket{\psi})^2$, which~\eqref{eq:u2-sharpen} strictly sharpens whenever $P(C\ket{\psi}) < 1$.
+Since every finite abelian group admits a symmetric isomorphism $\phi : G \xrightarrow{\sim} \widehat{G}$ (i.e., $\phi(x)(y) = \phi(y)(x)$, realized explicitly by $x \mapsto \omega^{xy}$ on $\Z_d$ and $x \mapsto (-1)^{x \cdot y}$ on $\F_2^n$), the unitary Fourier transform $(F\ket{\psi})(y) = d^{-1/2}\widehat{\psi}(\phi(y))$ lies in $\Cliff(G)$ and satisfies $P(F\ket{\psi}) = d^{-2}\sum_{\chi}\abs{\widehat{\psi}(\chi)}^4 = d^2\norm{\psi}_{U^2(G)}^4$. Thus the Gowers monotonicity inequality $\norm{\psi}_{U^2} \le \norm{\psi}_{U^3}$ is precisely $\Xi_G(\ket{\psi}) \ge P(F\ket{\psi})^2$, which~\eqref{eq:u2-sharpen} strictly sharpens whenever $P(C\ket{\psi}) < 1$.
 Finally, evaluating~\eqref{eq:zauner-parabola} at $P = 1/d$ gives $\frac{(d+1) - 4d + 2d^2}{d^2(d-1)} = \frac{(2d-1)(d-1)}{d^2(d-1)} = \frac{2d-1}{d^2}$, and $\frac{2d-1}{d^2} - \frac{2}{d+1} = \frac{d-1}{d^2(d+1)} > 0$ for all $d \ge 2$.
 \end{proof}
 
 \begin{remark}[Exact SIC Vertex Saturation]
 On a qutrit ($G = \Z_3$, $d = 3$), the Hesse SIC fiducial $\ket{\psi_{\mathrm{Hesse}}} = \frac{1}{\sqrt{2}}(0, 1, -1)^T$ has $P = \frac{1}{2} = \frac{2}{3+1}$ and $\Xi_3 = \frac{1}{2}$.
-On three qubits ($G = \F_2^3$, $d = 8$), the Hoggar SIC fiducial~\cite{hoggar1998} $\ket{\psi_{\mathrm{Hog}}} = \frac{1}{\sqrt{6}}(1+i, 0, 1, 1, 1, -1, 0, 0)^T$ has $P = \frac{2^2 + 4\cdot 1^2}{36} = \frac{2}{9} = \frac{2}{8+1}$ and $\Xi_8 = \frac{2}{9}$, saturating the exact vertex of~\eqref{eq:zauner-parabola} (Figure~\ref{fig:zauner-phase}(a)).
+On three qubits ($G = \F_2^3$, $d = 8$), the Hoggar SIC fiducial~\cite{hoggar1998} $\ket{\psi_{\mathrm{Hog}}} = \frac{1}{\sqrt{6}}(1+i, 0, 1, 1, 1, i, 0, 0)^T$ (in binary index order $000, \dots, 111$) has $P = \frac{2^2 + 4\cdot 1^2}{36} = \frac{2}{9} = \frac{2}{8+1}$ and $\Xi_8 = \frac{2}{9}$, saturating the exact vertex of~\eqref{eq:zauner-parabola} (Figure~\ref{fig:zauner-phase}(a)).
 \end{remark}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_zauner_parabola_and_phase_barriers.png}
-  \caption{\textbf{Zauner stability parabola and phase-state magic barriers.} (a) At $d = 8$, the universal stability parabola~\eqref{eq:zauner-parabola} strictly beats Gowers $U^2 \le U^3$ monotonicity by $\frac{2(1-P)^2}{7}$, attains its exact vertex at the 3-qubit Hoggar SIC $(2/9, 2/9)$, separates flat-amplitude states at $(1/8, 15/64)$, and sits below the real Boolean $\mathrm{CCZ}$ saturator at $(1/8, 11/32)$. (b) Magic ceilings across Hilbert-space dimension $d$: Zauner SIC $\log_2\frac{d+1}{2}$, complex flat-phase barrier $\log_2\frac{d^2}{2d-1}$ saturated by Alltop cubics $\omega^{x^3}$ ($p \ge 5$), Boolean barrier $\log_2\frac{d^2}{3d-2}$ saturated by $\ket{\mathrm{CCZ}}$ at $n = 3$, and the $n = 4$ even-qubit Walsh integrality ceiling $\log_2(64/19)$.}
+  \caption{\textbf{Zauner stability parabola and phase-state magic barriers.} (a) At $d = 8$, the universal stability parabola~\eqref{eq:zauner-parabola} strictly beats Gowers $U^2 \le U^3$ monotonicity by $\frac{2(1-P)^2}{7}$, attains its exact vertex at the 3-qubit Hoggar SIC $(2/9, 2/9)$, separates flat-amplitude states at $(1/8, 15/64)$, and sits below the real Boolean $\mathrm{CCZ}$ saturator at $(1/8, 11/32)$. (b) Magic ceilings across Hilbert-space dimension $d$: Zauner SIC $\log_2\frac{d+1}{2}$, complex flat-phase barrier $\log_2\frac{d^2}{2d-1}$ saturated by Alltop cubics $\omega^{x^3}$ ($p \ge 5$), Boolean barrier $\log_2\frac{d^2}{3d-2}$ saturated by $\ket{\mathrm{CCZ}}$ at $n = 3$, and at $n = 4$ both the per-shift Walsh floor $\log_2(64/19)$ and the exact global Boolean ceiling $\log_2(32/11)$ saturated by $\mathrm{Tr}(x^7)$, $\mathrm{Tr}(x^{14})$, and $\ket{\mathrm{CCZ}}\otimes\ket{+}$.}
   \label{fig:zauner-phase}
 \end{figure}
 
@@ -272,10 +272,11 @@ We now determine when the flat-phase barrier~\eqref{eq:flat-barrier} is tight an
     \sum_{b \in \F_2^n} \abs{\bra{\psi_f} X^a Z^b \ket{\psi_f}}^4
     \;\ge\; \frac{(2k^2 + 2k + 1)2^{2n-4} - k^2(k+1)^2 2^{n-1}}{2^{4n-8}} \;>\; \frac{2}{2^n}.
   \end{equation}
-  In particular, for $n = 4$ qubits ($d = 16$), every Boolean phase state satisfies the sharp integer-parity floor
+  In particular, for $n = 4$ qubits ($d = 16$), every nonzero shift satisfies the sharp per-shift integer-parity floor $\sum_b \abs{\bra{\psi_f} X^a Z^b \ket{\psi_f}}^4 \ge \frac{1}{4}$, giving $\Xi_{16}(\ket{\psi_f}) \ge \frac{19}{64} > \frac{23}{128} = \frac{3\cdot 16 - 2}{256}$, and combining this per-shift floor with algebraic-degree classification proves the exact global $4$-qubit Boolean minimum
   \begin{equation}\label{eq:n4-walsh}
-    \Xi_{16}(\ket{\psi_f}) \;\ge\; \frac{19}{64} \;>\; \frac{23}{128} = \frac{3\cdot 16 - 2}{256}.
+    \min_{f : \F_2^4 \to \F_2} \Xi_{16}(\ket{\psi_f}) \;=\; \frac{11}{32} \;=\; \Xi_8(\ket{\mathrm{CCZ}}) \;>\; \frac{19}{64} \;>\; \frac{23}{128},
   \end{equation}
+  showing that no $4$-qubit Boolean phase state achieves strictly higher magic than the $3$-qubit $\ket{\mathrm{CCZ}}$ state.
 \end{enumerate}
 \end{theorem}
 
@@ -315,7 +316,7 @@ Summing~\eqref{eq:bool-cs} over all $d - 1$ nonzero $a$ together with the $(a, b
 
 For $n = 3$ and $f(x_0, x_1, x_2) = x_0 x_1 x_2$, $f(x) = 1$ solely at $x = (1,1,1)$.
 Thus for every $a \neq 0$, $D_a f(x) = 1$ on the exact coset $\{ (1,1,1),\, (1,1,1)\oplus a \}$, so the quotient function $g_a : \F_2^3 / \{0, a\} \cong \F_2^2 \to \F_2$ has Hamming weight $1$.
-On $\F_2^2$, any weight-$1$ function $g_a$ has constant Walsh magnitude $\abs{\widehat{g_a}(b)} = \abs{3 - 1} = 2$ on all $4$ characters $b \perp a$, whence $\abs{\bra{\mathrm{CCZ}} X^a Z^b \ket{\mathrm{CCZ}}} = \frac{2\cdot 2}{8} = \frac{1}{2}$ for every $b \perp a$.
+On $\F_2^2$, any weight-$1$ function $g_a(y) = \mathbf{1}_{y = y_0}$ has Walsh transform $\widehat{g_a}(b) = \sum_{y \in \F_2^2} (-1)^{b\cdot y} - 2(-1)^{b\cdot y_0} = 4\,\delta_{b, 0} - 2(-1)^{b\cdot y_0}$, which equals $+2$ at $b = 0$ and $\pm 2$ at every $b \neq 0$, hence $\abs{\widehat{g_a}(b)} = 2$ on all $4$ characters $b \perp a$. Thus $\abs{\bra{\mathrm{CCZ}} X^a Z^b \ket{\mathrm{CCZ}}} = \frac{2\cdot 2}{8} = \frac{1}{2}$ for every $b \perp a$.
 This achieves equality in~\eqref{eq:bool-cs} for every $a \neq 0$, giving $\Xi_8(\ket{\mathrm{CCZ}}) = \frac{1}{8}(1 + 7\cdot \frac{2}{8}) = \frac{11}{32}$.
 
 \emph{Part (c).} Fix $a \in \F_2^n \setminus \{0\}$ with $n = 2m \ge 4$, and let $g_a : V_a := \F_2^n / \{0, a\} \cong \F_2^{n-1} \to \F_2$ be the induced quotient function.
@@ -337,7 +338,14 @@ Summing over all $2^{n-1}$ characters $b \in V_a^\ast$ and dividing by $2^{4n-8}
 For $n = 4$ ($V_a \cong \F_2^3$), every linear functional $\ell_b$ on $\F_2^3$ has even Hamming weight ($0$ or $4$), so $\wt(g_a \oplus \ell_b) \equiv \wt(g_a) \pmod{2}$, forcing all $8$ integers $u_b$ to share the same parity while satisfying $\sum_{b=1}^8 u_b^2 = 16$.
 If all $u_b$ are even, then every nonzero $u_b$ has $u_b^2 \ge 4$, so $\sum u_b^4 \ge 4 \sum u_b^2 = 64$.
 If all $u_b$ are odd, then $u_b^2 \in \{1, 9, 25, \dots\}$: all eight equal to $1$ gives sum $8 < 16$, while two or more terms $\ge 9$ gives sum $\ge 18 + 6 = 24 > 16$; hence the unique odd solution has one $\abs{u_b} = 3$ and seven $\abs{u_b} = 1$, giving $\sum u_b^4 = 81 + 7 = 88 > 64$.
-Thus every $a \neq 0$ contributes at least $64 / 2^8 = 1/4$, yielding $\Xi_{16}(\ket{\psi_f}) \ge \frac{1}{16}(1 + 15 \cdot \frac{1}{4}) = \frac{19}{64}$, which proves~\eqref{eq:n4-walsh}.
+Thus every $a \neq 0$ contributes at least $64 / 2^8 = 1/4$ (and at least $88 / 2^8 = 11/32$ whenever $\wt(g_a)$ is odd), yielding the per-shift floor $\Xi_{16}(\ket{\psi_f}) \ge \frac{1}{16}(1 + 15 \cdot \frac{1}{4}) = \frac{19}{64}$.
+To upgrade this to the exact global $4$-qubit minimum~\eqref{eq:n4-walsh}, classify $f : \F_2^4 \to \F_2$ by algebraic degree $\deg(f) \in \{0, 1, 2, 3, 4\}$:
+\begin{itemize}
+  \item If $\deg(f) \le 2$, then $\ket{\psi_f}$ is a stabilizer graph state with $\Xi_{16}(\ket{\psi_f}) = 1$.
+  \item If $\deg(f) = 3$, write its homogeneous cubic part as $f_3(x) = c_0 x_1 x_2 x_3 + c_1 x_0 x_2 x_3 + c_2 x_0 x_1 x_3 + c_3 x_0 x_1 x_2$ with $a_0 := (c_0, c_1, c_2, c_3) \in \F_2^4 \setminus \{0\}$. For every pair $\{i, j\} \subset \{0, 1, 2, 3\}$ with complement $\{k, \ell\}$, the coefficient of $x_i x_j$ in $D_{a_0} f_3$ is $c_k c_\ell + c_\ell c_k \equiv 0 \pmod{2}$, so $D_{a_0} f$ is affine and contributes $\sum_b \abs{\bra{\psi_f} X^{a_0} Z^b \ket{\psi_f}}^4 = 1$. Combining $a = 0$, $a = a_0$, and the remaining $14$ shifts ($\ge 1/4$ each) gives $\Xi_{16}(\ket{\psi_f}) \ge \frac{1}{16}(1 + 1 + 14\cdot\frac{1}{4}) = \frac{11}{32}$.
+  \item If $\deg(f) = 4$, write $f(x) = x_0 x_1 x_2 x_3 + h(x)$ with $\deg(h) \le 3$. For every $a \neq 0$, $\deg(D_a h) \le 2$, so $D_a h$ induces an even-weight function on $V_a \cong \F_2^3$ (as $1, x_i, x_i x_j$ have weights $8, 4, 2$ on $\F_2^3$), whereas $D_a(x_0 x_1 x_2 x_3)$ is supported on the single coset $\{(1,1,1,1),\, (1,1,1,1) \oplus a\}$ and contributes odd weight $1$ on $V_a$. Hence $\wt(g_a)$ is odd for \emph{every} $a \neq 0$, forcing the odd-parity bound $88 / 2^8 = 11/32$ on all $15$ nonzero shifts and yielding $\Xi_{16}(\ket{\psi_f}) \ge \frac{1}{16}(1 + 15\cdot\frac{11}{32}) = \frac{197}{512} > \frac{176}{512} = \frac{11}{32}$.
+\end{itemize}
+Finally, equality $\Xi_{16} = 11/32$ is attained by $\ket{\mathrm{CCZ}} \otimes \ket{+}$ (i.e., $f(x) = x_0 x_1 x_2$) as well as $\mathrm{Tr}(x^7)$ and $\mathrm{Tr}(x^{14})$, completing the proof of~\eqref{eq:n4-walsh}.
 \end{proof}
 
 \begin{remark}[Exhaustive Verification and Algebraic Power Functions]
@@ -357,7 +365,7 @@ By~\eqref{eq:exact-u3} and~\eqref{eq:u3-def},
   M_2(\ket{\Phi_S}) = \log_2\!\left(\frac{r^4}{C_3^G(S)}\right).
 \end{equation}
 Recall that $S \subseteq G$ is a \emph{Sidon set} (in a general abelian group $G$) if all $r(r-1)$ ordered differences $x - y$ ($x \neq y \in S$) are distinct, i.e., $r_{S-S}(a) \in \{0, 1\}$ for all $a \neq 0$.
-In an elementary abelian $2$-group $G = \F_2^n$, every nonzero element satisfies $a = -a$, so $x \oplus y = y \oplus x$ forces every difference multiplicity $r_{S \oplus S}(a)$ ($a \neq 0$) to be even; accordingly, $S \subseteq \F_2^n$ is called an \emph{$\F_2^n$-Sidon set} (or $B_2$ set / parity-check column set of a linear code of minimum distance $\ge 5$) if $r_{S \oplus S}(a) \in \{0, 2\}$ for all $a \neq 0$.
+In an elementary abelian $2$-group $G = \F_2^n$, every nonzero element satisfies $a = -a$, so $x \oplus y = y \oplus x$ forces every difference multiplicity $r_{S \oplus S}(a)$ ($a \neq 0$) to be even; accordingly, $S \subseteq \F_2^n$ is called an \emph{$\F_2^n$-Sidon set} (or $B_2$ set; under the affine lift $x \mapsto (1, x)^T \in \F_2^{n+1}$, its elements form the parity-check columns of a binary linear code of minimum distance $\ge 5$) if $r_{S \oplus S}(a) \in \{0, 2\}$ for all $a \neq 0$.
 
 \begin{theorem}[Characteristic-$2$ vs.\ Odd Sidon--Singer Magic Ceilings]\label{thm:sidon-singer}
 Let $G$ be a finite abelian group and $S \subseteq G$ a subset of size $r = \abs{S} \ge 1$.
@@ -569,9 +577,10 @@ Theorem~\ref{thm:polynomials}(c) confirms exhaustively that cyclic intervals $I_
 Does $C_3^{\Z_p}(S) \le C_3^{\Z_p}(I_r)$ hold for every prime $p$ and every $1 \le r \le p - 1$? (This is the $U^3$ analogue of the continuous Riesz--Sobolev rearrangement inequality on $\Z_p$.)
 \end{openproblem}
 
-\begin{openproblem}[Asymptotic Saturation of the Boolean-Phase Barrier for Odd $n \ge 5$]
+\begin{openproblem}[Asymptotic Saturation of the Boolean-Phase Barrier for Odd $n \ge 7$]
 Theorem~\ref{thm:phase-barriers}(b)--(c) proves $\Xi_{2^n}(\ket{\psi_f}) \ge \frac{3\cdot 2^n - 2}{2^{2n}}$ for all Boolean phase states on $\F_2^n$, with exact saturation at $n = 3$ ($\ket{\mathrm{CCZ}}$) and a strict Walsh integrality obstruction for every even $n \ge 4$.
-For odd $n \ge 5$, does there exist any Boolean function $f : \F_2^n \to \F_2$ whose derivatives $D_a f$ are bent on $\F_2^n / \{0, a\} \cong \F_2^{n-1}$ for all $a \neq 0$ (which would saturate $\Xi_{2^n} = \frac{3\cdot 2^n - 2}{2^{2n}}$), or is $n = 3$ the unique dimension of exact Boolean-barrier saturation?
+Moreover, $n = 5$ is already obstructed: if every derivative $D_a f$ ($a \neq 0$) were bent on $\F_2^5 / \{0, a\} \cong \F_2^4$, then Rothaus's degree bound~\cite{rothaus1976} would force $\deg(D_a f) \le 2$ and hence $\deg(f) = 3$; however, every alternating trilinear form in $\bigwedge^3 (\F_2^5)^\ast$ is dual to an alternating bilinear $2$-form on the odd-dimensional space $\F_2^5$ and therefore has a nonzero radical vector $a_0 \neq 0$ for which $D_{a_0} f$ is affine rather than bent.
+For odd $n \ge 7$, does there exist any Boolean function $f : \F_2^n \to \F_2$ whose quotient derivatives $g_a$ are bent on $\F_2^{n-1}$ for every $a \neq 0$, or is $n = 3$ the unique dimension of exact Boolean-barrier saturation?
 \end{openproblem}
 
 \begin{openproblem}[Higher-Order Gowers $U^k$ Norms and Generalized R\'enyi / Clifford Hierarchy Magic]
