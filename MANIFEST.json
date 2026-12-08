@@ -1,0 +1,494 @@
+{
+  "all_verified": true,
+  "cert_sha256": "53be330a6a5167e73baa4e2fb12dd2eff769ac1d2b33bcd64c0fb773e2c3b39b",
+  "checks_passed": 16,
+  "checks_total": 16,
+  "results": {
+    "C01_exact_gowers_u3_identity_zd": {
+      "status": "PASS",
+      "tested_dims": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "C02_exact_gowers_u3_identity_f2n": {
+      "status": "PASS",
+      "tested_n": [
+        2,
+        3
+      ]
+    },
+    "C03_zauner_parabola_and_u2_sharpening": {
+      "samples": [
+        {
+          "P": "1/2",
+          "d": 3,
+          "parabola": "1/2",
+          "xi": "1/2"
+        },
+        {
+          "P": "1/2",
+          "d": 4,
+          "parabola": "5/12",
+          "xi": "79/162"
+        },
+        {
+          "P": "11/25",
+          "d": 5,
+          "parabola": "219/625",
+          "xi": "1279/3375"
+        },
+        {
+          "P": "5/16",
+          "d": 6,
+          "parabola": "367/1280",
+          "xi": "191/512"
+        },
+        {
+          "P": "115/361",
+          "d": 7,
+          "parabola": "33397/130321",
+          "xi": "40149/130321"
+        }
+      ],
+      "status": "PASS"
+    },
+    "C04_sic_parabola_vertex_saturation": {
+      "d3_P": "1/2",
+      "d3_Xi": "1/2",
+      "d8_P": "2/9",
+      "d8_Xi": "2/9",
+      "d8_hoggar_fiducial": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "status": "PASS"
+    },
+    "C05_alltop_cubic_exact_cyclotomic": {
+      "status": "PASS",
+      "xi_by_prime": {
+        "11": "21/121",
+        "13": "25/169",
+        "3": "1",
+        "5": "9/25",
+        "7": "13/49"
+      }
+    },
+    "C06_f2_3_exhaustive_boolean_ccz_saturation": {
+      "min_xi": "11/32",
+      "saturating_boolean_functions_out_of_256": 128,
+      "status": "PASS"
+    },
+    "C07_even_n_walsh_integrality_and_monomials": {
+      "monomial_xis": {
+        "F2^4_x^14": "11/32",
+        "F2^4_x^7": "11/32",
+        "F2^5_x^30": "23/128",
+        "F2^5_x^7": "23/128",
+        "F2^6_x^62": "379/4096",
+        "F2^6_x^7": "121/1024"
+      },
+      "n4_min_even_u4": 64,
+      "n4_min_odd_u4": 88,
+      "n4_walsh_floor": "19/64",
+      "status": "PASS"
+    },
+    "C08_exhaustive_sidon_and_interval_extremality_zp": {
+      "by_prime": {
+        "11": {
+          "10": {
+            "max_C3_interval": 6920,
+            "min_C3": 6920,
+            "sidon_bound": 280
+          },
+          "2": {
+            "max_C3_interval": 8,
+            "min_C3": 8,
+            "sidon_bound": 8
+          },
+          "3": {
+            "max_C3_interval": 33,
+            "min_C3": 21,
+            "sidon_bound": 21
+          },
+          "4": {
+            "max_C3_interval": 96,
+            "min_C3": 52,
+            "sidon_bound": 40
+          },
+          "5": {
+            "max_C3_interval": 225,
+            "min_C3": 125,
+            "sidon_bound": 65
+          },
+          "6": {
+            "max_C3_interval": 456,
+            "min_C3": 276,
+            "sidon_bound": 96
+          },
+          "7": {
+            "max_C3_interval": 865,
+            "min_C3": 661,
+            "sidon_bound": 133
+          },
+          "8": {
+            "max_C3_interval": 1632,
+            "min_C3": 1484,
+            "sidon_bound": 176
+          },
+          "9": {
+            "max_C3_interval": 3249,
+            "min_C3": 3249,
+            "sidon_bound": 225
+          }
+        },
+        "5": {
+          "2": {
+            "max_C3_interval": 8,
+            "min_C3": 8,
+            "sidon_bound": 8
+          },
+          "3": {
+            "max_C3_interval": 33,
+            "min_C3": 33,
+            "sidon_bound": 21
+          },
+          "4": {
+            "max_C3_interval": 128,
+            "min_C3": 128,
+            "sidon_bound": 40
+          }
+        },
+        "7": {
+          "2": {
+            "max_C3_interval": 8,
+            "min_C3": 8,
+            "sidon_bound": 8
+          },
+          "3": {
+            "max_C3_interval": 33,
+            "min_C3": 21,
+            "sidon_bound": 21
+          },
+          "4": {
+            "max_C3_interval": 96,
+            "min_C3": 76,
+            "sidon_bound": 40
+          },
+          "5": {
+            "max_C3_interval": 257,
+            "min_C3": 257,
+            "sidon_bound": 65
+          },
+          "6": {
+            "max_C3_interval": 744,
+            "min_C3": 744,
+            "sidon_bound": 96
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    "C09_planar_singer_difference_sets": {
+      "singer": {
+        "2": {
+          "C3": 21,
+          "Xi_ratio_to_SIC": "28/27",
+          "d": 7,
+          "r": 3
+        },
+        "3": {
+          "C3": 40,
+          "Xi_ratio_to_SIC": "35/32",
+          "d": 13,
+          "r": 4
+        },
+        "4": {
+          "C3": 65,
+          "Xi_ratio_to_SIC": "143/125",
+          "d": 21,
+          "r": 5
+        },
+        "5": {
+          "C3": 96,
+          "Xi_ratio_to_SIC": "32/27",
+          "d": 31,
+          "r": 6
+        },
+        "7": {
+          "C3": 176,
+          "Xi_ratio_to_SIC": "319/256",
+          "d": 57,
+          "r": 8
+        },
+        "8": {
+          "C3": 225,
+          "Xi_ratio_to_SIC": "925/729",
+          "d": 73,
+          "r": 9
+        }
+      },
+      "status": "PASS"
+    },
+    "C10_char2_sidon_law_f2n": {
+      "status": "PASS",
+      "summary": {
+        "F2^3": {
+          "2": {
+            "bound": 16,
+            "min_C3": 16,
+            "sidon_sets_with_0": 7
+          },
+          "3": {
+            "bound": 45,
+            "min_C3": 45,
+            "sidon_sets_with_0": 21
+          },
+          "4": {
+            "bound": 88,
+            "min_C3": 88,
+            "sidon_sets_with_0": 28
+          },
+          "5": {
+            "bound": 145,
+            "min_C3": 313,
+            "sidon_sets_with_0": 0
+          },
+          "6": {
+            "bound": 216,
+            "min_C3": 720,
+            "sidon_sets_with_0": 0
+          }
+        },
+        "F2^4": {
+          "2": {
+            "bound": 16,
+            "min_C3": 16,
+            "sidon_sets_with_0": 15
+          },
+          "3": {
+            "bound": 45,
+            "min_C3": 45,
+            "sidon_sets_with_0": 105
+          },
+          "4": {
+            "bound": 88,
+            "min_C3": 88,
+            "sidon_sets_with_0": 420
+          },
+          "5": {
+            "bound": 145,
+            "min_C3": 145,
+            "sidon_sets_with_0": 840
+          },
+          "6": {
+            "bound": 216,
+            "min_C3": 216,
+            "sidon_sets_with_0": 168
+          }
+        }
+      }
+    },
+    "C11_octahedral_interval_polynomial": {
+      "status": "PASS",
+      "verified_pairs": 109
+    },
+    "C12_complement_u3_polynomial": {
+      "d_range": "3..20",
+      "status": "PASS",
+      "table_3_12": {
+        "10": {
+          "C3": 4385,
+          "Xi": "4385/6561"
+        },
+        "11": {
+          "C3": 6920,
+          "Xi": "173/250"
+        },
+        "12": {
+          "C3": 10441,
+          "Xi": "10441/14641"
+        },
+        "3": {
+          "C3": 8,
+          "Xi": "1/2"
+        },
+        "4": {
+          "C3": 41,
+          "Xi": "41/81"
+        },
+        "5": {
+          "C3": 128,
+          "Xi": "1/2"
+        },
+        "6": {
+          "C3": 337,
+          "Xi": "337/625"
+        },
+        "7": {
+          "C3": 744,
+          "Xi": "31/54"
+        },
+        "8": {
+          "C3": 1465,
+          "Xi": "1465/2401"
+        },
+        "9": {
+          "C3": 2624,
+          "Xi": "41/64"
+        }
+      }
+    },
+    "C13_bipartite_schmidt_diagonal_reduction": {
+      "cases": [
+        {
+          "Xi": "1/2",
+          "d": 3,
+          "v": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "Xi": "41/81",
+          "d": 4,
+          "v": [
+            1,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "Xi": "41/81",
+          "d": 4,
+          "v": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "Xi": "1/2",
+          "d": 5,
+          "v": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    "C14_cube_inclusion_exclusion_parity": {
+      "histograms": {
+        "5": {
+          "C3_zero_hits": 128,
+          "hit_histogram": [
+            128,
+            128,
+            288,
+            32,
+            48,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "6": {
+          "C3_zero_hits": 337,
+          "hit_histogram": [
+            337,
+            352,
+            512,
+            32,
+            62,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "7": {
+          "C3_zero_hits": 744,
+          "hit_histogram": [
+            744,
+            768,
+            768,
+            48,
+            72,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "8": {
+          "C3_zero_hits": 1465,
+          "hit_histogram": [
+            1465,
+            1392,
+            1104,
+            48,
+            86,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "status": "PASS"
+    },
+    "C15_exact_clifford_invariance_cyclotomic": {
+      "primes": [
+        5,
+        7
+      ],
+      "status": "PASS"
+    },
+    "C16_ast_zero_float_self_audit": {
+      "forbidden_nodes": 0,
+      "status": "PASS"
+    }
+  },
+  "suite": "gowers-u3-uniformity-quantum-stabilizer-magic"
+}

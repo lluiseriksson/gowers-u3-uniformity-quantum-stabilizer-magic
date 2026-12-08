@@ -1,0 +1,585 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=teal!60!black,
+  urlcolor=blue!55!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\Cliff}{\mathrm{Cliff}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\PG}{\mathrm{PG}}
+
+\title{\textbf{Gowers $U^3$ Uniformity as Quantum Stabilizer Magic:\\
+The Zauner Stability Parabola, Exact Alltop and $\mathrm{CCZ}$ Phase Saturation,\\
+Characteristic-$2$ vs.\ Odd Sidon--Singer Ceilings, and Octahedral Subset Polynomials}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, Eriksson Frontier Lab}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish an exact structural bridge between additive combinatorics and quantum non-stabilizerness by proving that for every finite abelian group $G$ of order $d \ge 2$ and every pure state $\ket{\psi} \in \C^G$ (as well as every bipartite Schmidt-diagonal state $\ket{\Psi} = \sum_{x \in G}\psi(x)\ket{x,x} \in \C^G \otimes \C^G$), the $2$-R\'enyi stabilizer entropy $M_2(\ket{\psi})$ is identically determined by the Gowers $U^3(G)$ uniformity norm: $2^{-M_2(\ket{\psi})} = d^4 \norm{\psi}_{U^3(G)}^8$.
+Exploiting this bridge, we prove four main theorems from first principles.
+First, splitting the Weyl--Heisenberg fourth-moment sum into diagonal ($a = 0$) and off-diagonal ($a \neq 0$) sectors yields the universal \emph{Zauner stability parabola}
+\[
+  2^{-M_2(\ket{\psi})} \;\ge\; \frac{2}{d+1} + \frac{d+1}{d-1}\!\left(P(C\ket{\psi}) - \frac{2}{d+1}\right)^{\!2}
+  \qquad (\forall\, C \in \Cliff(G)),
+\]
+where $P(\ket{\phi}) = \sum_{x \in G}\abs{\phi(x)}^4 = 2^{-H_2(\ket{\phi})}$.
+This strictly sharpens the Gowers monotonicity bound $2^{-M_2} \ge P^2$ by exactly $\frac{2(1-P)^2}{d-1}$, recovers Zauner's SIC-POVM ceiling $\Xi_G \ge \frac{2}{d+1}$ at the unique vertex $P^* = \frac{2}{d+1}$ without invoking $2$-design projectors, and enforces an unavoidable flat-phase barrier $\Xi_G \ge \frac{2d-1}{d^2}$ on all constant-modulus states.
+Second, we prove that Alltop cubic phase states $\frac{1}{\sqrt{p}}\sum_{x \in \F_p}\omega^{x^3}\ket{x}$ ($p \ge 5$ prime) saturate the flat-phase barrier identically, whereas real Boolean phase states $2^{-n/2}\sum_{x \in \F_2^n}(-1)^{f(x)}\ket{x}$ on $n$ qubits obey a stricter universal barrier $\Xi_{2^n} \ge \frac{3\cdot 2^n - 2}{2^{2n}}$ (a permanent $\log_2(3/2)$ bit penalty) saturated at $n = 3$ by the canonical $\ket{\mathrm{CCZ}}$ state ($\Xi_8 = 11/32$), while every even $n \ge 4$ suffers a strict Walsh integrality obstruction ($\Xi_{16} \ge 19/64 > 23/128$ at $n = 4$).
+Third, for uniform binary support states $\ket{\Phi_S} = \abs{S}^{-1/2}\sum_{x \in S}\ket{x}$ ($r = \abs{S}$), we prove a characteristic dichotomy: $C_3^G(S) \ge r(3r - 2)$ in any finite abelian group $G$ (equality iff $S$ is Sidon) versus $C_3^{\F_2^n}(S) \ge r(7r - 6)$ on $n$-qubit spaces (equality iff $S$ is an $\F_2^n$-Sidon set), a $\log_2(7/3)$ bit characteristic-$2$ penalty; in contrast, planar Singer difference sets in $\PG(2, q)$ ($d = q^2 + q + 1$, $r = q + 1$) approach the universal quantum SIC ceiling within strictly less than $\log_2(3/2) \approx 0.585$ bits using purely $\{0,1\}$ amplitudes.
+Fourth, we derive exact closed-form $U^3$ cube polynomials for cyclic intervals $C_3^{\Z_d}(I_r) = \frac{r^2(r^2+2)}{3}$ ($1 \le r \le \lfloor(d+1)/2\rfloor$, ceiling $\log_2 3$ bits) and full complements $C_3^{\Z_d}(\Z_d \setminus \{0\}) = (d-1)(d^3 - 7d^2 + 21d - 23) + 2\cdot\mathbf{1}_{2 \mid d}$ ($d \ge 3$), proving $M_2(\ket{\Phi_{\Z_d \setminus \{0\}}}) \sim \frac{4}{d\ln 2}$ and resolving the flat-spectrum non-divisor decay question left open in~\cite{eriksson2026conway}.
+All identities and finite-dimensional verifications are backed by a standalone zero-import Lean~4.36.0 formalization (32 theorems, zero \texttt{Classical.choice}) and an AST-audited zero-float exact-$\Q$ / $\Z[\zeta_p]$ suite.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Non-stabilizerness (``magic'') is the essential quantum resource separating classically simulable Clifford circuits from universal fault-tolerant quantum computation~\cite{gottesman1998,veitch2014,gross2006}.
+Among computable magic monotones, the $2$-R\'enyi stabilizer entropy $M_2(\ket{\psi})$ introduced by Leone, Oliviero, and Hamma~\cite{leone2022} for $n$-qubit systems and extended to arbitrary qudit dimensions by Wang and Li~\cite{wangli2023} stands out for its direct expression as a fourth moment of Weyl--Heisenberg (generalized Pauli) expectation values:
+\begin{equation}\label{eq:m2-def}
+  \Xi_G(\ket{\psi}) := 2^{-M_2(\ket{\psi})}
+  = \frac{1}{d}\sum_{a \in G}\sum_{\chi \in \widehat{G}} \abs{\bra{\psi} W(a, \chi) \ket{\psi}}^4,
+\end{equation}
+where $G$ is a finite abelian group of order $d = \abs{G}$ (such as $\Z_d$ for a $d$-level qudit or $\F_2^n$ for $n$ qubits) and $\{W(a,\chi)\}$ are the associated discrete Weyl--Heisenberg displacement operators.
+
+In additive combinatorics, Gowers~\cite{gowers2001} introduced the uniformity norms $\norm{f}_{U^k(G)}$ to quantify pseudorandomness against degree-$(k-1)$ polynomial phase correlations~\cite{taovu2006}.
+In particular, $\norm{f}_{U^3(G)}^8$ counts weighted $3$-dimensional additive cubes $\{x + \varepsilon \cdot h : \varepsilon \in \{0,1\}^3\}$ in $G$, and vanishes on no function with non-trivial quadratic phase correlation---precisely the discrete analogue of stabilizer states in Gross's discrete Hudson theorem~\cite{gross2006}.
+
+In this paper we make this correspondence exact, quantitative, and operationally productive across arbitrary finite abelian groups $G$:
+\begin{itemize}
+  \item \textbf{Exact $U^3$--Magic Identity \& Zauner Stability Parabola (Section~\ref{sec:zauner}):}
+  Theorem~\ref{thm:u3-parabola} proves $\Xi_G(\ket{\psi}) = d^4 \norm{\psi}_{U^3(G)}^8$ for every pure state $\ket{\psi} \in \C^G$ and every bipartite Schmidt-diagonal state $\ket{\Psi} = \sum_{x \in G}\psi(x)\ket{x,x} \in \C^G \otimes \C^G$.
+  By splitting the fourth-moment sum~\eqref{eq:m2-def} into the diagonal ($a = 0$) and off-diagonal ($a \neq 0$) sectors, we obtain an exact quadratic stability inequality in the computational $\ell^4$ purity $P(\ket{\psi}) = \sum_x \abs{\psi(x)}^4 = 2^{-H_2(\ket{\psi})}$:
+  \[
+    \Xi_G(\ket{\psi}) \;\ge\; \frac{2}{d+1} + \frac{d+1}{d-1}\!\left(P(C\ket{\psi}) - \frac{2}{d+1}\right)^{\!2}
+    \qquad (\forall\, C \in \Cliff(G)).
+  \]
+  This single parabola simultaneously (i) strictly beats the Gowers monotonicity bound $\Xi_G \ge P^2$ by $\frac{2(1-P)^2}{d-1}$, (ii) recovers Zauner's SIC-POVM bound $\Xi_G \ge \frac{2}{d+1}$~\cite{zauner2011,renes2004} at its unique vertex $P^* = \frac{2}{d+1}$ (verified directly on the qutrit Hesse SIC and the 3-qubit Hoggar SIC~\cite{hoggar1998}), and (iii) proves that every flat-amplitude state ($\abs{\psi(x)} = d^{-1/2}$) suffers a strict separation $\Xi_G \ge \frac{2d-1}{d^2} > \frac{2}{d+1}$ from the SIC ceiling.
+
+  \item \textbf{Exact Phase Saturators: Alltop Cubics, $\mathrm{CCZ}$, and Even-$n$ Walsh Integrality (Section~\ref{sec:phase}):}
+  Theorem~\ref{thm:phase-barriers} shows that Alltop's cubic phase states $\frac{1}{\sqrt{p}}\sum_{x \in \F_p} \omega^{x^3}\ket{x}$~\cite{alltop1980} saturate the complex flat-phase barrier $\frac{2p-1}{p^2}$ identically for every prime $p \ge 5$, approaching the SIC ceiling within $\frac{1}{2p\ln 2} + O(p^{-2})$ bits.
+  In contrast, on $n$-qubit spaces ($G = \F_2^n$), any real Boolean phase state $2^{-n/2}\sum_{x \in \F_2^n}(-1)^{f(x)}\ket{x}$ annihilates half of all off-diagonal Pauli expectations ($a \cdot b = 1$), tightening the barrier to $\Xi_{2^n}(\ket{\psi_f}) \ge \frac{3\cdot 2^n - 2}{2^{2n}}$ (an irreducible asymptotic loss of $\log_2(3/2) \approx 0.585$ bits).
+  At $n = 3$ qubits, the canonical $\ket{\mathrm{CCZ}}$ state ($f(x) = x_0 x_1 x_2$) saturates this Boolean barrier identically at $\Xi_8 = 11/32$, whereas for every even $n = 2m \ge 4$ a discrete Walsh integrality obstruction strictly blocks saturation ($\Xi_{16}(\ket{\psi_f}) \ge 19/64 > 23/128$ at $n = 4$ for every Boolean function $f$ of arbitrary algebraic degree).
+
+  \item \textbf{Characteristic-Odd vs.\ Characteristic-$2$ Sidon--Singer Ceilings (Section~\ref{sec:sidon}):}
+  For uniform $\{0,1\}$-amplitude support states $\ket{\Phi_S} = r^{-1/2}\sum_{x \in S}\ket{x}$ ($r = \abs{S}$), $\Xi_G(\ket{\Phi_S}) = C_3^G(S)/r^4$, where $C_3^G(S) = \sum_{a \in G} E_G(S \cap (S - a))$ counts Gowers $U^3$ cubes inside $S$.
+  Theorem~\ref{thm:sidon-singer} proves $C_3^G(S) \ge r(3r - 2)$ in every finite abelian group $G$ (equality iff $S$ is a Sidon set~\cite{erdosturan1941,bosechowla1962}) versus $C_3^{\F_2^n}(S) \ge r(7r - 6)$ on $n$-qubit spaces $G = \F_2^n$ (equality iff $S$ is an $\F_2^n$-Sidon set), revealing an exact asymptotic $\log_2(7/3) \approx 1.222$ bit characteristic-$2$ penalty for binary support states.
+  Remarkably, on planar Singer difference sets in $\PG(2, q)$ ($d = q^2 + q + 1$, $r = q + 1$)~\cite{singer1938}, binary $\{0,1\}$-amplitude states achieve $M_2(\ket{\Phi_S}) = \log_2\!\bigl(\frac{(q+1)^3}{3q+1}\bigr)$, staying strictly within $\log_2(3/2) \approx 0.585$ bits of the universal complex SIC magic ceiling for all $q \ge 2$.
+
+  \item \textbf{Exact Octahedral Interval \& Complement $U^3$ Polynomials (Section~\ref{sec:polynomials}):}
+  Theorem~\ref{thm:polynomials} establishes the exact closed-form octahedral cube count $C_3^{\Z_d}(I_r) = \frac{r^2(r^2+2)}{3}$ for every cyclic interval $I_r = \{0, \dots, r-1\} \subset \Z_d$ with $1 \le r \le \lfloor(d+1)/2\rfloor$ (capping interval magic strictly below $\log_2 3 \approx 1.585$ bits), and proves from first principles the exact complement polynomial
+  \[
+    C_3^{\Z_d}(\Z_d \setminus \{0\}) = (d - 1)(d^3 - 7d^2 + 21d - 23) + 2\cdot\mathbf{1}_{2 \mid d}
+    \qquad (\forall\, d \ge 3),
+  \]
+  explaining the exact $+2$ even-$d$ involution jump, proving $M_2(\ket{\Phi_{\Z_d \setminus \{0\}}}) = \frac{4}{d\ln 2} + O(d^{-2}) \to 0^+$, and resolving the flat-spectrum non-divisor magic decay question posed in~\cite{eriksson2026conway}.
+\end{itemize}
+
+\section{Preliminaries: Abelian Weyl--Heisenberg Operators and Gowers \texorpdfstring{$U^3$}{U3} Norms}\label{sec:prelim}
+
+Let $(G, +)$ be a finite abelian group of order $d = \abs{G} \ge 2$, and let $\widehat{G} = \mathrm{Hom}(G, S^1)$ be its Pontryagin dual group ($\abs{\widehat{G}} = d$).
+In the orthonormal computational basis $\{\ket{x} : x \in G\}$ of $\C^G$, define the shift and phase operators
+\begin{equation}\label{eq:wh-ops}
+  X^a \ket{x} := \ket{x + a}, \qquad Z^\chi \ket{x} := \chi(x)\ket{x}, \qquad W(a, \chi) := X^a Z^\chi
+  \qquad (a \in G,\; \chi \in \widehat{G}).
+\end{equation}
+For $G = \Z_d$, $\chi_b(x) = \omega^{bx}$ with $\omega = e^{2\pi i/d}$; for $G = \F_2^n$, $\chi_b(x) = (-1)^{b \cdot x}$ recovers the $n$-qubit Pauli group modulo phases.
+The $d^2$ operators $\{d^{-1/2} W(a, \chi)\}$ form a Hilbert--Schmidt orthonormal basis of $\mathrm{End}(\C^G)$:
+\[
+  \mathrm{Tr}\!\bigl(W(a, \chi)^\dagger W(a', \chi')\bigr) = d\,\delta_{a, a'}\,\delta_{\chi, \chi'}.
+\]
+The \emph{Clifford group} $\Cliff(G) \le U(\C^G)$ is the normalizer of the discrete Weyl--Heisenberg group $\{e^{i\theta} W(a,\chi) : \theta \in \R,\; a \in G,\; \chi \in \widehat{G}\}$.
+Because conjugation by $C \in \Cliff(G)$ permutes $\{W(a,\chi)\}$ up to unimodular phase factors, the stabilizer fourth moment $\Xi_G(\ket{\psi})$ in~\eqref{eq:m2-def} and the $2$-R\'enyi stabilizer entropy $M_2(\ket{\psi}) = -\log_2 \Xi_G(\ket{\psi})$ are exact Clifford invariants.
+
+For a function $f : G \to \C$, its Fourier transform is $\widehat{f}(\chi) := \sum_{x \in G} f(x)\overline{\chi(x)}$, obeying Plancherel's identity $\sum_{\chi \in \widehat{G}} \abs{\widehat{f}(\chi)}^2 = d \sum_{x \in G} \abs{f(x)}^2$.
+For $h \in G$, the discrete multiplicative derivative is $\Delta_h f(x) := f(x)\overline{f(x + h)}$.
+The Gowers uniformity norms~\cite{gowers2001,taovu2006} of orders $2$ and $3$ are defined by
+\begin{align}
+  \norm{f}_{U^2(G)}^4 &:= \frac{1}{d^3}\sum_{x, h_1, h_2 \in G} \Delta_{h_1}\Delta_{h_2} f(x)
+  = \frac{1}{d^4}\sum_{\chi \in \widehat{G}} \abs{\widehat{f}(\chi)}^4, \label{eq:u2-def}\\
+  \norm{f}_{U^3(G)}^8 &:= \frac{1}{d^4}\sum_{x, h_1, h_2, h_3 \in G} \Delta_{h_1}\Delta_{h_2}\Delta_{h_3} f(x)
+  = \frac{1}{d}\sum_{h \in G} \norm{\Delta_h f}_{U^2(G)}^4. \label{eq:u3-def}
+\end{align}
+For a subset $S \subseteq G$, its additive energy is $E_G(S) := \abs{\{(x_1, x_2, x_3, x_4) \in S^4 : x_1 + x_2 = x_3 + x_4\}} = \sum_{s \in G} r_{S+S}(s)^2 = \sum_{a \in G} r_{S-S}(a)^2$, where $r_{S\pm S}(u) := \abs{\{(x, y) \in S^2 : x \pm y = u\}}$; note $r_{S-S}(a) = \abs{S \cap (S - a)}$.
+
+\section{Exact Gowers \texorpdfstring{$U^3$}{U3} Identity and the Zauner Stability Parabola}\label{sec:zauner}
+
+\begin{theorem}[Exact Abelian $U^3$--Magic Identity and Zauner Stability Parabola]\label{thm:u3-parabola}
+Let $G$ be any finite abelian group of order $d \ge 2$ and let $\ket{\psi} = \sum_{x \in G}\psi(x)\ket{x} \in \C^G$ be any unit vector ($\sum_{x \in G}\abs{\psi(x)}^2 = 1$).
+\begin{enumerate}
+  \item[\textnormal{(a)}] \textbf{Exact Gowers $U^3$ Identity \& Bipartite Schmidt-Diagonal Reduction:}
+  \begin{equation}\label{eq:exact-u3}
+    2^{-M_2(\ket{\psi})} = \Xi_G(\ket{\psi}) = d^4 \norm{\psi}_{U^3(G)}^8
+    = \sum_{x, h_1, h_2, h_3 \in G} \Delta_{h_1}\Delta_{h_2}\Delta_{h_3}\psi(x).
+  \end{equation}
+  Moreover, the bipartite Schmidt-diagonal state $\ket{\Psi} = \sum_{x \in G}\psi(x)\ket{x, x} \in \C^G \otimes \C^G$ satisfies $\Xi_{G \times G}(\ket{\Psi}) = \Xi_G(\ket{\psi}) = d^4 \norm{\psi}_{U^3(G)}^8$.
+  \item[\textnormal{(b)}] \textbf{Zauner Stability Parabola:} Let $P(\ket{\phi}) := \sum_{x \in G}\abs{\phi(x)}^4 = 2^{-H_2(\ket{\phi})} \in [1/d, 1]$. For every Clifford unitary $C \in \Cliff(G)$,
+  \begin{equation}\label{eq:zauner-parabola}
+    \Xi_G(\ket{\psi}) \;\ge\; \frac{(d+1)P(C\ket{\psi})^2 - 4 P(C\ket{\psi}) + 2}{d - 1}
+    = \frac{2}{d+1} + \frac{d+1}{d-1}\!\left(P(C\ket{\psi}) - \frac{2}{d+1}\right)^{\!2}.
+  \end{equation}
+  \item[\textnormal{(c)}] \textbf{Strict Sharpening of Gowers Monotonicity, SIC Vertex, and Flat-Phase Barrier:}
+  For every $C \in \Cliff(G)$ with $P = P(C\ket{\psi})$,
+  \begin{equation}\label{eq:u2-sharpen}
+    \frac{(d+1)P^2 - 4P + 2}{d - 1} - P^2 = \frac{2(1 - P)^2}{d - 1} \;\ge\; 0,
+  \end{equation}
+  strictly sharpening the Gowers monotonicity bound $M_2(\ket{\psi}) \le 2\min_{C \in \Cliff(G)} H_2(C\ket{\psi})$ whenever $P < 1$.
+  At the unique parabola vertex $P^* = \frac{2}{d+1}$, \eqref{eq:zauner-parabola} recovers Zauner's SIC-POVM bound $\Xi_G(\ket{\psi}) \ge \frac{2}{d+1}$ (forcing $P(C\ket{\psi}) = \frac{2}{d+1}$ for every $C \in \Cliff(G)$ on any SIC fiducial state).
+  At flat amplitudes ($\abs{\psi(x)} = d^{-1/2}$, $P = 1/d$), \eqref{eq:zauner-parabola} yields the strict \emph{flat-phase barrier}
+  \begin{equation}\label{eq:flat-barrier}
+    \Xi_G(\ket{\psi_{\mathrm{flat}}}) \;\ge\; \frac{2d - 1}{d^2} \;=\; \frac{2}{d+1} + \frac{d - 1}{d^2(d + 1)} \;>\; \frac{2}{d + 1}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} For each $a \in G$ and $\chi \in \widehat{G}$, expanding~\eqref{eq:wh-ops} gives
+\[
+  \bra{\psi} W(a, \chi) \ket{\psi}
+  = \sum_{x \in G} \overline{\psi(x + a)}\,\psi(x)\,\chi(x)
+  = \widehat{\Delta_a \psi}(\chi^{-1}).
+\]
+Applying the $U^2$ Fourier identity~\eqref{eq:u2-def} to $f_a = \Delta_a \psi$ yields $\frac{1}{d}\sum_{\chi \in \widehat{G}} \abs{\widehat{\Delta_a \psi}(\chi^{-1})}^4 = d^3 \norm{\Delta_a \psi}_{U^2(G)}^4$.
+Summing over $a \in G$ and substituting~\eqref{eq:u3-def} gives
+\[
+  \Xi_G(\ket{\psi}) = \sum_{a \in G} d^3 \norm{\Delta_a \psi}_{U^2(G)}^4 = d^4 \norm{\psi}_{U^3(G)}^8.
+\]
+For the bipartite Schmidt-diagonal state $\ket{\Psi} = \sum_{x \in G}\psi(x)\ket{x,x}$,
+\[
+  \bra{\Psi}\bigl(W(a_1,\chi_1) \otimes W(a_2,\chi_2)\bigr)\ket{\Psi}
+  = \sum_{x \in G} \overline{\psi(x + a_1)}\,\psi(x)\,\delta_{a_1, a_2}\,(\chi_1\chi_2)(x)
+  = \delta_{a_1, a_2}\,\widehat{\Delta_{a_1}\psi}((\chi_1\chi_2)^{-1}).
+\]
+As $(\chi_1, \chi_2)$ ranges over $\widehat{G} \times \widehat{G}$, each product $\chi = \chi_1\chi_2 \in \widehat{G}$ occurs exactly $d$ times.
+Hence
+\[
+  \Xi_{G \times G}(\ket{\Psi})
+  = \frac{1}{d^2}\sum_{a \in G} d \sum_{\chi \in \widehat{G}} \abs{\widehat{\Delta_a\psi}(\chi^{-1})}^4
+  = \frac{1}{d}\sum_{a \in G}\sum_{\chi \in \widehat{G}} \abs{\widehat{\Delta_a\psi}(\chi^{-1})}^4
+  = \Xi_G(\ket{\psi}).
+\]
+
+\emph{Part (b).} By Clifford invariance of $\Xi_G$, it suffices to prove~\eqref{eq:zauner-parabola} for $C = I$ and $P = P(\ket{\psi})$.
+Because $\{d^{-1/2} W(a, \chi)\}$ is an orthonormal basis of $\mathrm{End}(\C^G)$ and $\rho = \ket{\psi}\bra{\psi}$ satisfies $\mathrm{Tr}(\rho^2) = 1$,
+\[
+  \sum_{a \in G}\sum_{\chi \in \widehat{G}} \abs{\bra{\psi} W(a,\chi) \ket{\psi}}^2 = d\,\mathrm{Tr}(\rho^2) = d.
+\]
+In the $a = 0$ sector, $\bra{\psi} Z^\chi \ket{\psi} = \widehat{p}(\chi^{-1})$ where $p(x) := \abs{\psi(x)}^2$.
+Since $\widehat{p}(1) = \sum_x p(x) = 1$, Plancherel's identity gives $\sum_{\chi \in \widehat{G}}\abs{\widehat{p}(\chi^{-1})}^2 = d \sum_x p(x)^2 = d P$, and therefore
+\[
+  \sum_{\chi \neq 1} \abs{\widehat{p}(\chi^{-1})}^2 = d P - 1,
+  \qquad
+  \sum_{a \neq 0}\sum_{\chi \in \widehat{G}} \abs{\bra{\psi} W(a,\chi) \ket{\psi}}^2 = d(1 - P).
+\]
+Applying Cauchy--Schwarz separately over the $d - 1$ terms with $(a = 0, \chi \neq 1)$ and over the $d(d - 1)$ terms with $a \neq 0$ yields
+\[
+  d\,\Xi_G(\ket{\psi})
+  = 1 + \sum_{\chi \neq 1}\abs{\widehat{p}(\chi^{-1})}^4 + \sum_{a \neq 0, \chi}\abs{\bra{\psi}W(a,\chi)\ket{\psi}}^4
+  \ge 1 + \frac{(dP - 1)^2}{d - 1} + \frac{d^2(1 - P)^2}{d(d - 1)}.
+\]
+Simplifying the numerator over $d - 1$ gives
+\[
+  (d - 1) + (d^2 P^2 - 2 d P + 1) + (d - 2 d P + d P^2) = d\bigl((d + 1)P^2 - 4P + 2\bigr).
+\]
+Dividing by $d(d - 1)$ yields the left-hand side of~\eqref{eq:zauner-parabola}, and completing the square gives
+\[
+  (d+1)P^2 - 4P + 2 = (d+1)\!\left(P - \frac{2}{d+1}\right)^{\!2} + \frac{2(d - 1)}{d + 1},
+\]
+which divides by $d - 1$ to produce the right-hand side of~\eqref{eq:zauner-parabola}.
+
+\emph{Part (c).} Subtracting $P^2$ directly gives $\frac{(d+1)P^2 - 4P + 2 - (d-1)P^2}{d-1} = \frac{2(1 - P)^2}{d - 1} \ge 0$.
+Since the Fourier transform $F \in \Cliff(G)$ satisfies $P(F\ket{\psi}) = d^{-2}\sum_{\chi}\abs{\widehat{\psi}(\chi)}^4 = d^2\norm{\psi}_{U^2(G)}^4$, the Gowers monotonicity inequality $\norm{\psi}_{U^2} \le \norm{\psi}_{U^3}$ is precisely $\Xi_G(\ket{\psi}) \ge P(F\ket{\psi})^2$, which~\eqref{eq:u2-sharpen} strictly sharpens whenever $P(C\ket{\psi}) < 1$.
+Finally, evaluating~\eqref{eq:zauner-parabola} at $P = 1/d$ gives $\frac{(d+1) - 4d + 2d^2}{d^2(d-1)} = \frac{(2d-1)(d-1)}{d^2(d-1)} = \frac{2d-1}{d^2}$, and $\frac{2d-1}{d^2} - \frac{2}{d+1} = \frac{d-1}{d^2(d+1)} > 0$ for all $d \ge 2$.
+\end{proof}
+
+\begin{remark}[Exact SIC Vertex Saturation]
+On a qutrit ($G = \Z_3$, $d = 3$), the Hesse SIC fiducial $\ket{\psi_{\mathrm{Hesse}}} = \frac{1}{\sqrt{2}}(0, 1, -1)^T$ has $P = \frac{1}{2} = \frac{2}{3+1}$ and $\Xi_3 = \frac{1}{2}$.
+On three qubits ($G = \F_2^3$, $d = 8$), the Hoggar SIC fiducial~\cite{hoggar1998} $\ket{\psi_{\mathrm{Hog}}} = \frac{1}{\sqrt{6}}(1+i, 0, 1, 1, 1, -1, 0, 0)^T$ has $P = \frac{2^2 + 4\cdot 1^2}{36} = \frac{2}{9} = \frac{2}{8+1}$ and $\Xi_8 = \frac{2}{9}$, saturating the exact vertex of~\eqref{eq:zauner-parabola} (Figure~\ref{fig:zauner-phase}(a)).
+\end{remark}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_zauner_parabola_and_phase_barriers.png}
+  \caption{\textbf{Zauner stability parabola and phase-state magic barriers.} (a) At $d = 8$, the universal stability parabola~\eqref{eq:zauner-parabola} strictly beats Gowers $U^2 \le U^3$ monotonicity by $\frac{2(1-P)^2}{7}$, attains its exact vertex at the 3-qubit Hoggar SIC $(2/9, 2/9)$, separates flat-amplitude states at $(1/8, 15/64)$, and sits below the real Boolean $\mathrm{CCZ}$ saturator at $(1/8, 11/32)$. (b) Magic ceilings across Hilbert-space dimension $d$: Zauner SIC $\log_2\frac{d+1}{2}$, complex flat-phase barrier $\log_2\frac{d^2}{2d-1}$ saturated by Alltop cubics $\omega^{x^3}$ ($p \ge 5$), Boolean barrier $\log_2\frac{d^2}{3d-2}$ saturated by $\ket{\mathrm{CCZ}}$ at $n = 3$, and the $n = 4$ even-qubit Walsh integrality ceiling $\log_2(64/19)$.}
+  \label{fig:zauner-phase}
+\end{figure}
+
+\section{Exact Phase Saturation: Alltop Cubics, \texorpdfstring{$\mathrm{CCZ}$}{CCZ}, and Even-\texorpdfstring{$n$}{n} Walsh Integrality}\label{sec:phase}
+
+We now determine when the flat-phase barrier~\eqref{eq:flat-barrier} is tight and how restricting to real $\{\pm 1\}$ Boolean phases on $n$ qubits ($G = \F_2^n$) creates both a universal $\log_2(3/2)$ bit separation and an even-$n$ arithmetic obstruction.
+
+\begin{theorem}[Alltop, $\mathrm{CCZ}$, and Even-$n$ Walsh Phase Barriers]\label{thm:phase-barriers}
+\mbox{}
+\begin{enumerate}
+  \item[\textnormal{(a)}] \textbf{Exact Alltop Saturation ($\Z_p$, $p \ge 5$ prime):}
+  For every prime $p \ge 5$, the Alltop cubic state $\ket{\psi_{\mathrm{Alltop}}} := \frac{1}{\sqrt{p}}\sum_{x \in \F_p}\omega^{x^3}\ket{x}$ ($\omega = e^{2\pi i/p}$) saturates the flat-phase barrier~\eqref{eq:flat-barrier} identically:
+  \begin{equation}\label{eq:alltop-exact}
+    \Xi_p(\ket{\psi_{\mathrm{Alltop}}}) = \frac{2p - 1}{p^2},
+    \quad
+    M_2(\ket{\psi_{\mathrm{Alltop}}}) = \log_2\!\left(\frac{p^2}{2p - 1}\right)
+    = M_2^{\mathrm{SIC}}(p) - \log_2\!\left(1 + \frac{p - 1}{2p^2}\right),
+  \end{equation}
+  whereas at $p = 3$ the map $x^3 \equiv x \pmod{3}$ is linear and $\ket{\psi_{\mathrm{Alltop}}}$ collapses to a stabilizer state ($\Xi_3 = 1$, $M_2 = 0$).
+  \item[\textnormal{(b)}] \textbf{Universal Boolean-Phase Barrier and Exact $\mathrm{CCZ}$ Saturation ($G = \F_2^n$):}
+  For every $n \ge 1$ ($d = 2^n$) and every Boolean function $f : \F_2^n \to \F_2$, the real phase state $\ket{\psi_f} := 2^{-n/2}\sum_{x \in \F_2^n}(-1)^{f(x)}\ket{x}$ obeys
+  \begin{equation}\label{eq:bool-barrier}
+    \Xi_{2^n}(\ket{\psi_f}) \;\ge\; \frac{3 \cdot 2^n - 2}{2^{2n}},
+    \qquad
+    M_2(\ket{\psi_f}) \;\le\; \log_2\!\left(\frac{2^{2n}}{3 \cdot 2^n - 2}\right),
+  \end{equation}
+  which exceeds the complex flat-phase barrier by $\frac{d - 1}{d^2}$ (an asymptotic penalty of $\log_2(3/2) \approx 0.585$ bits).
+  At $n = 3$ qubits ($d = 8$), the canonical $\ket{\mathrm{CCZ}}$ state ($f(x) = x_0 x_1 x_2$) saturates~\eqref{eq:bool-barrier} with exact equality $\Xi_8(\ket{\mathrm{CCZ}}) = \frac{11}{32}$ ($M_2 = \log_2(32/11) \approx 1.5406$ bits).
+  \item[\textnormal{(c)}] \textbf{Even-$n$ Walsh Integrality Obstruction:}
+  For every even $n = 2m \ge 4$ and every Boolean function $f : \F_2^n \to \F_2$ of arbitrary algebraic degree, \eqref{eq:bool-barrier} is \emph{strict}: $\Xi_{2^n}(\ket{\psi_f}) > \frac{3 \cdot 2^n - 2}{2^{2n}}$.
+  Specifically, setting $k := \lfloor 2^{(n-3)/2} \rfloor$, every nonzero $a \in \F_2^n$ obeys
+  \begin{equation}\label{eq:even-n-walsh}
+    \sum_{b \in \F_2^n} \abs{\bra{\psi_f} X^a Z^b \ket{\psi_f}}^4
+    \;\ge\; \frac{(2k^2 + 2k + 1)2^{2n-4} - k^2(k+1)^2 2^{n-1}}{2^{4n-8}} \;>\; \frac{2}{2^n}.
+  \end{equation}
+  In particular, for $n = 4$ qubits ($d = 16$), every Boolean phase state satisfies the sharp integer-parity floor
+  \begin{equation}\label{eq:n4-walsh}
+    \Xi_{16}(\ket{\psi_f}) \;\ge\; \frac{19}{64} \;>\; \frac{23}{128} = \frac{3\cdot 16 - 2}{256}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} For $a = 0$, $\bra{\psi_{\mathrm{Alltop}}} Z^b \ket{\psi_{\mathrm{Alltop}}} = \frac{1}{p}\sum_{x \in \F_p}\omega^{bx} = \delta_{b, 0}$.
+For $a \in \F_p \setminus \{0\}$ and any $b \in \F_p$,
+\[
+  \bra{\psi_{\mathrm{Alltop}}} X^a Z^b \ket{\psi_{\mathrm{Alltop}}}
+  = \frac{1}{p}\sum_{x \in \F_p} \omega^{x^3 - (x+a)^3 + bx}
+  = \frac{\omega^{-a^3}}{p}\sum_{x \in \F_p} \omega^{-3ax^2 + (b - 3a^2)x}.
+\]
+Setting $c := -3a$ and $e := b - 3a^2$, we have $2c = -6a \not\equiv 0 \pmod{p}$ because $p \ge 5$ is prime and $a \neq 0$.
+Computing the squared modulus directly by substituting $x = y + h$ gives
+\[
+  \left\lvert\sum_{x \in \F_p} \omega^{cx^2 + ex}\right\rvert^2
+  = \sum_{h \in \F_p}\omega^{ch^2 + eh}\sum_{y \in \F_p}\omega^{2chy}
+  = \sum_{h \in \F_p}\omega^{ch^2 + eh}\cdot p\,\delta_{h, 0} = p.
+\]
+Hence $\abs{\bra{\psi_{\mathrm{Alltop}}} X^a Z^b \ket{\psi_{\mathrm{Alltop}}}} = p^{-1/2}$ for all $p(p-1)$ pairs with $a \neq 0$, so $\Xi_p = \frac{1}{p}\bigl(1 + p(p-1)p^{-2}\bigr) = \frac{2p-1}{p^2}$, establishing~\eqref{eq:alltop-exact}.
+
+\emph{Part (b).} Fix $a \in \F_2^n \setminus \{0\}$ and let $D_a f(x) := f(x \oplus a) \oplus f(x)$.
+Then $\bra{\psi_f} X^a Z^b \ket{\psi_f} = 2^{-n}\sum_{x \in \F_2^n} (-1)^{D_a f(x) + b \cdot x}$.
+Since $D_a f(x \oplus a) = D_a f(x)$, the involution $x \mapsto x \oplus a$ negates $(-1)^{b \cdot x}$ whenever $a \cdot b = 1$, forcing $\bra{\psi_f} X^a Z^b \ket{\psi_f} = 0$ for all $2^{n-1}$ vectors $b$ with $a \cdot b = 1$.
+By Plancherel's identity on $\F_2^n$,
+\[
+  \sum_{b : a \cdot b = 0} \abs{\bra{\psi_f} X^a Z^b \ket{\psi_f}}^2
+  = \sum_{b \in \F_2^n}\abs{\bra{\psi_f} X^a Z^b \ket{\psi_f}}^2
+  = 2^{-n}\sum_{x \in \F_2^n} 1 = 1.
+\]
+Cauchy--Schwarz over the $2^{n-1} = d/2$ surviving terms $b \perp a$ yields
+\begin{equation}\label{eq:bool-cs}
+  \sum_{b \in \F_2^n} \abs{\bra{\psi_f} X^a Z^b \ket{\psi_f}}^4
+  = \sum_{b : a \cdot b = 0} \abs{\bra{\psi_f} X^a Z^b \ket{\psi_f}}^4
+  \;\ge\; \frac{1^2}{d/2} = \frac{2}{d}.
+\end{equation}
+Summing~\eqref{eq:bool-cs} over all $d - 1$ nonzero $a$ together with the $(a, b) = (0, 0)$ term $1$ (while $(0, b \neq 0)$ vanishes by flatness) gives $\Xi_d(\ket{\psi_f}) \ge \frac{1}{d}\bigl(1 + (d-1)\frac{2}{d}\bigr) = \frac{3d-2}{d^2}$.
+
+For $n = 3$ and $f(x_0, x_1, x_2) = x_0 x_1 x_2$, $f(x) = 1$ solely at $x = (1,1,1)$.
+Thus for every $a \neq 0$, $D_a f(x) = 1$ on the exact coset $\{ (1,1,1),\, (1,1,1)\oplus a \}$, so the quotient function $g_a : \F_2^3 / \{0, a\} \cong \F_2^2 \to \F_2$ has Hamming weight $1$.
+On $\F_2^2$, any weight-$1$ function $g_a$ has constant Walsh magnitude $\abs{\widehat{g_a}(b)} = \abs{3 - 1} = 2$ on all $4$ characters $b \perp a$, whence $\abs{\bra{\mathrm{CCZ}} X^a Z^b \ket{\mathrm{CCZ}}} = \frac{2\cdot 2}{8} = \frac{1}{2}$ for every $b \perp a$.
+This achieves equality in~\eqref{eq:bool-cs} for every $a \neq 0$, giving $\Xi_8(\ket{\mathrm{CCZ}}) = \frac{1}{8}(1 + 7\cdot \frac{2}{8}) = \frac{11}{32}$.
+
+\emph{Part (c).} Fix $a \in \F_2^n \setminus \{0\}$ with $n = 2m \ge 4$, and let $g_a : V_a := \F_2^n / \{0, a\} \cong \F_2^{n-1} \to \F_2$ be the induced quotient function.
+For every $b \perp a$ (identified with a character $\ell_b(y) = b \cdot y$ on $V_a$),
+\[
+  \bra{\psi_f} X^a Z^b \ket{\psi_f}
+  = \frac{2}{2^n}\sum_{y \in V_a} (-1)^{g_a(y) + \ell_b(y)}
+  = \frac{2}{2^n}\bigl(2^{n-1} - 2\,\wt(g_a \oplus \ell_b)\bigr)
+  = \frac{u_b}{2^{n-2}},
+\]
+where $u_b := 2^{n-2} - \wt(g_a \oplus \ell_b) \in \Z$.
+By Plancherel's identity, $\sum_{b \in V_a^\ast} u_b^2 = 2^{2n-4}$, so the average of $u_b^2$ over the $2^{n-1}$ characters is $2^{n-3} = 2^{2m-3}$, an odd power of $2$ and hence never an integer square.
+For $k = \lfloor 2^{(n-3)/2} \rfloor \ge 1$, every integer $u_b \in \Z$ satisfies $(u_b^2 - k^2)(u_b^2 - (k+1)^2) \ge 0$, which rearranges to $u_b^4 \ge (2k^2 + 2k + 1)u_b^2 - k^2(k+1)^2$.
+Summing over all $2^{n-1}$ characters $b \in V_a^\ast$ and dividing by $2^{4n-8}$ yields~\eqref{eq:even-n-walsh}; the strict inequality holds because
+\[
+  \bigl((2k^2 + 2k + 1)2^{2n-4} - k^2(k+1)^2 2^{n-1}\bigr) - 2^{3n-7}
+  = 2^{n-1}\bigl(2^{n-3} - k^2\bigr)\bigl((k+1)^2 - 2^{n-3}\bigr) > 0.
+\]
+For $n = 4$ ($V_a \cong \F_2^3$), every linear functional $\ell_b$ on $\F_2^3$ has even Hamming weight ($0$ or $4$), so $\wt(g_a \oplus \ell_b) \equiv \wt(g_a) \pmod{2}$, forcing all $8$ integers $u_b$ to share the same parity while satisfying $\sum_{b=1}^8 u_b^2 = 16$.
+If all $u_b$ are even, then every nonzero $u_b$ has $u_b^2 \ge 4$, so $\sum u_b^4 \ge 4 \sum u_b^2 = 64$.
+If all $u_b$ are odd, then $u_b^2 \in \{1, 9, 25, \dots\}$: all eight equal to $1$ gives sum $8 < 16$, while two or more terms $\ge 9$ gives sum $\ge 18 + 6 = 24 > 16$; hence the unique odd solution has one $\abs{u_b} = 3$ and seven $\abs{u_b} = 1$, giving $\sum u_b^4 = 81 + 7 = 88 > 64$.
+Thus every $a \neq 0$ contributes at least $64 / 2^8 = 1/4$, yielding $\Xi_{16}(\ket{\psi_f}) \ge \frac{1}{16}(1 + 15 \cdot \frac{1}{4}) = \frac{19}{64}$, which proves~\eqref{eq:n4-walsh}.
+\end{proof}
+
+\begin{remark}[Exhaustive Verification and Algebraic Power Functions]
+Exhaustive enumeration over all $256$ Boolean functions on $\F_2^3$ confirms that $\Xi_8 = 11/32$ is the global Boolean minimum (achieved by all affine-equivalent cubic functions, $128$ functions in total).
+On $\F_2^4$, the cubic trace $\mathrm{Tr}(x^7)$ and the AES inverse $\mathrm{Tr}(x^{14})$ both achieve $\Xi_{16} = 11/32 = 22/64$ (slightly above the universal Walsh floor $19/64$); on $\F_2^5$ and $\F_2^6$, $\mathrm{Tr}(x^{2^n - 2})$ achieves $\Xi_{32} = 23/128$ and $\Xi_{64} = 379/4096$ (Figure~\ref{fig:zauner-phase}(b)).
+\end{remark}
+
+\section{Characteristic-Odd vs.\ Characteristic-\texorpdfstring{$2$}{2} Sidon--Singer Magic Ceilings}\label{sec:sidon}
+
+We now specialize Theorem~\ref{thm:u3-parabola}(a) to uniform binary $\{0,1\}$-amplitude support states $\ket{\Phi_S} := \frac{1}{\sqrt{r}}\sum_{x \in S}\ket{x}$ for a nonempty subset $S \subseteq G$ of cardinality $r = \abs{S}$.
+By~\eqref{eq:exact-u3} and~\eqref{eq:u3-def},
+\begin{equation}\label{eq:c3-def}
+  \Xi_G(\ket{\Phi_S}) = \frac{C_3^G(S)}{r^4},
+  \qquad
+  C_3^G(S) := \sum_{a \in G} E_G\bigl(S \cap (S - a)\bigr),
+  \qquad
+  M_2(\ket{\Phi_S}) = \log_2\!\left(\frac{r^4}{C_3^G(S)}\right).
+\end{equation}
+Recall that $S \subseteq G$ is a \emph{Sidon set} (in a general abelian group $G$) if all $r(r-1)$ ordered differences $x - y$ ($x \neq y \in S$) are distinct, i.e., $r_{S-S}(a) \in \{0, 1\}$ for all $a \neq 0$.
+In an elementary abelian $2$-group $G = \F_2^n$, every nonzero element satisfies $a = -a$, so $x \oplus y = y \oplus x$ forces every difference multiplicity $r_{S \oplus S}(a)$ ($a \neq 0$) to be even; accordingly, $S \subseteq \F_2^n$ is called an \emph{$\F_2^n$-Sidon set} (or $B_2$ set / parity-check column set of a linear code of minimum distance $\ge 5$) if $r_{S \oplus S}(a) \in \{0, 2\}$ for all $a \neq 0$.
+
+\begin{theorem}[Characteristic-$2$ vs.\ Odd Sidon--Singer Magic Ceilings]\label{thm:sidon-singer}
+Let $G$ be a finite abelian group and $S \subseteq G$ a subset of size $r = \abs{S} \ge 1$.
+\begin{enumerate}
+  \item[\textnormal{(a)}] \textbf{Universal Abelian Sidon Law:}
+  \begin{equation}\label{eq:sidon-odd}
+    C_3^G(S) \;\ge\; r(3r - 2),
+    \qquad
+    M_2(\ket{\Phi_S}) \;\le\; \log_2\!\left(\frac{r^3}{3r - 2}\right),
+  \end{equation}
+  with equality if and only if $S$ is a Sidon set in $G$ ($r_{S-S}(a) \in \{0, 1\}$ for all $a \neq 0$).
+  \item[\textnormal{(b)}] \textbf{Characteristic-$2$ ($n$-Qubit) Sidon Law:}
+  If $G = \F_2^n$, then universal involutivity ($a = -a$) forces the strictly tighter bound
+  \begin{equation}\label{eq:sidon-char2}
+    C_3^{\F_2^n}(S) \;\ge\; r(7r - 6),
+    \qquad
+    M_2(\ket{\Phi_S}) \;\le\; \log_2\!\left(\frac{r^3}{7r - 6}\right),
+  \end{equation}
+  with equality if and only if $S$ is an $\F_2^n$-Sidon set ($r_{S \oplus S}(a) \in \{0, 2\}$ for all $a \neq 0$).
+  For all $r \ge 2$, this imposes a characteristic-$2$ magic penalty approaching $\log_2(7/3) \approx 1.2224$ bits.
+  \item[\textnormal{(c)}] \textbf{Planar Singer Difference Sets Near the Zauner SIC Ceiling:}
+  For every prime power $q \ge 2$, let $S \subset \Z_d$ ($d = q^2 + q + 1$, $r = q + 1$) be a planar Singer difference set~\cite{singer1938} corresponding to a line of $\PG(2, q)$.
+  Then $S$ is a Sidon set in $\Z_d$, so $C_3^{\Z_d}(S) = (q+1)(3q+1)$ and the purely binary $\{0,1\}$-amplitude state $\ket{\Phi_S}$ satisfies
+  \begin{equation}\label{eq:singer-gap}
+    M_2^{\mathrm{SIC}}(d) - M_2(\ket{\Phi_S})
+    = \log_2\!\left(\frac{(q^2 + q + 2)(3q + 1)}{2(q + 1)^3}\right)
+    < \log_2\!\left(\frac{3}{2}\right) \approx 0.5850\text{ bits}
+    \quad (\forall\, q \ge 2).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Write $m_a := r_{S-S}(a) = \abs{S \cap (S - a)} \in \Z_{\ge 0}$ for each $a \in G$, so $m_0 = r$ and $\sum_{a \neq 0} m_a = r(r - 1)$.
+First, $m_a^2 \ge m_a$ for every non-negative integer $m_a$, with equality iff $m_a \in \{0, 1\}$, yielding
+\begin{equation}\label{eq:energy-lb}
+  E_G(S) = \sum_{a \in G} m_a^2 = r^2 + \sum_{a \neq 0} m_a^2 \;\ge\; r^2 + \sum_{a \neq 0} m_a = 2r^2 - r.
+\end{equation}
+Applying~\eqref{eq:energy-lb} to each slice $S_a := S \cap (S - a)$ of cardinality $m_a$ gives $E_G(S_a) \ge 2m_a^2 - m_a \ge m_a$ (since $2m_a(m_a - 1) \ge 0$, again with equality iff $m_a \in \{0, 1\}$).
+Summing $a = 0$ and all $a \neq 0$ produces
+\[
+  C_3^G(S) = E_G(S) + \sum_{a \neq 0} E_G(S_a) \;\ge\; (2r^2 - r) + \sum_{a \neq 0} m_a = (2r^2 - r) + r(r - 1) = r(3r - 2),
+\]
+with equality if and only if $m_a \in \{0, 1\}$ for every $a \neq 0$, i.e., $S$ is Sidon in $G$.
+
+\emph{Part (b).} In $G = \F_2^n$, if $x \in S \cap (S \oplus a)$ for $a \neq 0$, then $x \oplus a \in S \cap (S \oplus a)$ as well, and $x \oplus a \neq x$.
+Hence $m_a := \abs{S \cap (S \oplus a)}$ is an \emph{even} non-negative integer for every $a \neq 0$.
+Therefore $m_a^2 \ge 2m_a$ for every $a \neq 0$ (equality iff $m_a \in \{0, 2\}$), which tightens~\eqref{eq:energy-lb} to
+\begin{equation}\label{eq:energy-lb-f2}
+  E_{\F_2^n}(S) = r^2 + \sum_{a \neq 0} m_a^2 \;\ge\; r^2 + 2\sum_{a \neq 0} m_a = 3r^2 - 2r.
+\end{equation}
+Applying~\eqref{eq:energy-lb-f2} to each slice $S_a$ of even cardinality $m_a$ gives $E_{\F_2^n}(S_a) \ge 3m_a^2 - 2m_a \ge 4m_a$, because $3m_a^2 - 6m_a = 3m_a(m_a - 2) \ge 0$ for every even $m_a \ge 0$, with equality iff $m_a \in \{0, 2\}$.
+Summing over $a = 0$ and all $a \neq 0$ yields
+\[
+  C_3^{\F_2^n}(S) \;\ge\; (3r^2 - 2r) + \sum_{a \neq 0} 4 m_a = (3r^2 - 2r) + 4r(r - 1) = r(7r - 6),
+\]
+with equality if and only if $m_a \in \{0, 2\}$ for every $a \neq 0$.
+
+\emph{Part (c).} By Singer's theorem~\cite{singer1938}, every prime power $q \ge 2$ admits a $(q^2 + q + 1,\, q + 1,\, 1)$-difference set $S \subset \Z_{q^2+q+1}$ in which every nonzero residue occurs exactly once as $x - y$ ($x, y \in S$).
+Thus $S$ is Sidon in $\Z_d$ with $r = q + 1$, and part~(a) gives $C_3^{\Z_d}(S) = (q + 1)(3q + 1)$ and $2^{-M_2(\ket{\Phi_S})} = \frac{3q + 1}{(q+1)^3}$.
+Comparing against $2^{-M_2^{\mathrm{SIC}}(d)} = \frac{2}{d+1} = \frac{2}{q^2 + q + 2}$, the ratio satisfies
+\[
+  3(q + 1)^3 - (q^2 + q + 2)(3q + 1) = 5q^2 + 2q + 1 > 0
+  \qquad (\forall\, q \ge 2),
+\]
+which implies $\frac{(q^2+q+2)(3q+1)}{2(q+1)^3} < \frac{3}{2}$ and proves~\eqref{eq:singer-gap}.
+\end{proof}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Exact planar Singer difference sets $\PG(2,q)$ and $\F_2^n$-Sidon saturators.} Binary $\{0,1\}$ Singer states achieve $C_3^{\Z_d}(S) = r(3r - 2)$ and stay strictly within $\log_2(3/2) \approx 0.585$ bits of Zauner's universal complex SIC ceiling; in $\F_2^4$, the $6$-element BCH parity-check Sidon set $S = \{0,1,2,4,8,15\}$ saturates $C_3^{\F_2^4}(S) = 6(42-6) = 216$ with exact $M_2 = \log_2 6$.}
+  \label{tab:sidon-singer}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Family / Group & $d$ & $r$ & Exact $C_3(S)$ & $M_2(\ket{\Phi_S})$ (bits) & $M_2^{\mathrm{SIC}}(d)$ & SIC gap (bits) \\
+    \midrule
+    Singer $\PG(2,2)$ in $\Z_7$   & $7$  & $3$ & $21$  & $\log_2(27/7) \approx 1.9475$  & $2.0000$ & $0.0525$ \\
+    Singer $\PG(2,3)$ in $\Z_{13}$ & $13$ & $4$ & $40$  & $\log_2(32/5) \approx 2.6781$  & $2.8074$ & $0.1293$ \\
+    Singer $\PG(2,4)$ in $\Z_{21}$ & $21$ & $5$ & $65$  & $\log_2(125/13) \approx 3.2653$ & $3.4594$ & $0.1941$ \\
+    Singer $\PG(2,5)$ in $\Z_{31}$ & $31$ & $6$ & $96$  & $\log_2(27/2) \approx 3.7549$  & $4.0000$ & $0.2451$ \\
+    Singer $\PG(2,7)$ in $\Z_{57}$ & $57$ & $8$ & $176$ & $\log_2(256/11) \approx 4.5406$ & $4.8580$ & $0.3174$ \\
+    Singer $\PG(2,8)$ in $\Z_{73}$ & $73$ & $9$ & $225$ & $\log_2(729/25) \approx 4.8659$ & $5.2095$ & $0.3435$ \\
+    \midrule
+    $\F_2^4$ Sidon ($S=\{0,1,2,4,8,15\}$) & $16$ & $6$ & $216$ & $\log_2 6 \approx 2.5850$ & $3.0875$ & $0.5025$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_sidon_singer_magic_ceilings.png}
+  \caption{\textbf{Sidon--Singer magic ceilings across characteristics.} (a) Upper ceilings for binary $\{0,1\}$-support states vs.\ support size $r$: odd/general Sidon $\log_2\frac{r^3}{3r-2}$, characteristic-$2$ ($\F_2^n$) Sidon $\log_2\frac{r^3}{7r-6}$ (separated by an asymptotic $\log_2(7/3)$ bit penalty, saturated by the $r = 6$ BCH Sidon set in $\F_2^4$ at $M_2 = \log_2 6$), and the octahedral interval floor $\log_2\frac{3r^2}{r^2+2} < \log_2 3$. (b) Planar Singer difference sets $\PG(2, q)$ ($d = q^2 + q + 1$) track Zauner's universal SIC magic ceiling within strictly less than $\log_2(3/2) \approx 0.585$ bits (inset) using purely binary $\{0,1\}$ amplitudes.}
+  \label{fig:sidon-singer}
+\end{figure}
+
+\section{Exact Octahedral Interval and Complement \texorpdfstring{$U^3$}{U3} Polynomials}\label{sec:polynomials}
+
+While Sidon sets minimize $C_3^G(S)$ (maximizing binary-support magic), arithmetic progressions and complements sit at the opposite extreme.
+We now prove exact closed-form $U^3$ polynomials for both families from first principles, quantitatively resolving the flat-spectrum non-divisor decay question left open in~\cite{eriksson2026conway}.
+
+\begin{theorem}[Exact Octahedral Interval and Complement $U^3$ Polynomials]\label{thm:polynomials}
+Let $d \ge 2$ and consider cyclic subsets of $G = \Z_d$.
+\begin{enumerate}
+  \item[\textnormal{(a)}] \textbf{Octahedral Interval Polynomial:} For every $1 \le r \le \lfloor(d+1)/2\rfloor$, the cyclic interval $I_r := \{0, 1, \dots, r - 1\} \subset \Z_d$ has exact Gowers $U^3$ cube count
+  \begin{equation}\label{eq:octahedral-poly}
+    C_3^{\Z_d}(I_r) = \frac{r^2(r^2 + 2)}{3},
+    \qquad
+    M_2(\ket{\Phi_{I_r}}) = \log_2\!\left(\frac{3r^2}{r^2 + 2}\right) < \log_2 3 \approx 1.5850\text{ bits}.
+  \end{equation}
+  In particular, for every $r \ge 3$, $C_3^{\Z_d}(I_r) > r(3r - 2)$ with exact excess $\frac{1}{3}r(r - 2)(r^2 + 2r - 3) > 0$.
+  \item[\textnormal{(b)}] \textbf{Exact Complement $U^3$ Polynomial and Parity Jump:} For every integer $d \ge 3$, the punctured group $\Z_d \setminus \{0\}$ ($r = d - 1$) satisfies
+  \begin{equation}\label{eq:complement-poly}
+    C_3^{\Z_d}(\Z_d \setminus \{0\})
+    = (d - 1)(d^3 - 7d^2 + 21d - 23) + 2\cdot\mathbf{1}_{2 \mid d}
+    \;<\; (d - 1)^4,
+  \end{equation}
+  so $M_2(\ket{\Phi_{\Z_d \setminus \{0\}}}) > 0$ for every $d \ge 3$, achieving exactly $1$ bit at $d \in \{3, 5\}$ ($\Xi = 1/2$), $\log_2(81/41)$ at $d = 4$, and decaying asymptotically as
+  \begin{equation}\label{eq:complement-asymp}
+    M_2(\ket{\Phi_{\Z_d \setminus \{0\}}})
+    = -\log_2\!\left(1 - \frac{4d^2 - 18d + 22}{(d-1)^3} + \frac{2\cdot\mathbf{1}_{2\mid d}}{(d-1)^4}\right)
+    = \frac{4}{d\ln 2} + O(d^{-2}) \;\longrightarrow\; 0^+.
+  \end{equation}
+  \item[\textnormal{(c)}] \textbf{Exhaustive Interval Extremality in Small Primes:} For every prime $p \in \{5, 7, 11\}$ and every cardinality $1 \le r \le p - 1$, the cyclic interval $I_r$ maximizes $C_3^{\Z_p}(S)$---and hence minimizes $M_2(\ket{\Phi_S})$---over all $\binom{p}{r}$ subsets $S \subset \Z_p$ of size $r$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Since $1 \le r \le \lfloor(d+1)/2\rfloor$, we have $2r - 1 \le d$, so neither differences $x - y \in [-(r-1), r-1]$ nor sums $x + y \in [0, 2r-2]$ wrap around modulo $d$.
+Consequently, $I_r \cap (I_r - a)$ is empty for all $a \notin \{-(r-1), \dots, r-1\}$, and for $\abs{a} < r$ it is a translate of the non-wrapping interval $I_k$ of length $k = r - \abs{a}$.
+For any non-wrapping interval $I_k = \{0, \dots, k-1\}$, the sum multiplicities are $r_{I_k + I_k}(s) = \min(s + 1,\, 2k - 1 - s)$ for $0 \le s \le 2k - 2$, so its additive energy is
+\[
+  E_{\Z_d}(I_k) = k^2 + 2\sum_{j=1}^{k-1} j^2 = k^2 + \frac{(k-1)k(2k-1)}{3} = \frac{2k^3 + k}{3}.
+\]
+Summing $a = 0$ ($k = r$) and $a = \pm 1, \dots, \pm(r-1)$ ($k = 1, \dots, r-1$ twice each) yields
+\begin{align*}
+  3\,C_3^{\Z_d}(I_r)
+  &= (2r^3 + r) + 2\sum_{k=1}^{r-1} (2k^3 + k)
+   = (2r^3 + r) + 4\cdot\frac{(r-1)^2 r^2}{4} + 2\cdot\frac{(r-1)r}{2} \\
+  &= 2r^3 + r + (r^4 - 2r^3 + r^2) + (r^2 - r) = r^2(r^2 + 2).
+\end{align*}
+Dividing by $3$ (which always divides $r^2(r^2+2)$ since $r^2 \equiv 0, 1 \pmod{3}$) proves~\eqref{eq:octahedral-poly}.
+The excess over the Sidon bound is $r^2(r^2+2) - 3r(3r-2) = r(r-2)(r^2 + 2r - 3) > 0$ for $r \ge 3$.
+
+\emph{Part (b).} Let $S := \Z_d \setminus \{0\}$ ($d \ge 3$) and evaluate $C_3^{\Z_d}(S) = \sum_{a \in \Z_d} E_{\Z_d}(S_a)$ directly by splitting into $a = 0$ and $a \neq 0$.
+
+\emph{Case 1 ($a = 0$).} For $S_0 = \Z_d \setminus \{0\}$, $r_{S_0 + S_0}(0) = d - 1$ (every $x \neq 0$ pairs with $-x \neq 0$), whereas for every $s \neq 0$ we exclude $x \in \{0, s\}$, giving $r_{S_0 + S_0}(s) = d - 2$.
+Thus
+\[
+  E_{\Z_d}(S_0) = (d - 1)^2 + (d - 1)(d - 2)^2 = (d - 1)(d^2 - 3d + 3).
+\]
+
+\emph{Case 2 ($a \neq 0$).} Write $v := -a \neq 0$, so $S_a = S \cap (S - a) = \Z_d \setminus \{0, v\}$ has size $d - 2$.
+For any $s \in \Z_d$, a pair $(x, s - x)$ lies outside $S_a \times S_a$ precisely when $x \in \{0, v, s, s - v\}$, whence $r_{S_a + S_a}(s) = d - \abs{\{0, v, s, s - v\}}$.
+We distinguish two subcases according to whether $2v = 0$ in $\Z_d$:
+\begin{itemize}
+  \item \emph{Subcase 2a ($2v \neq 0$, i.e., $a \neq d/2$).} The residues $0, v, 2v$ are pairwise distinct:
+  $s = v$ gives $\{0, v, v, 0\}$ of size $2$ ($r = d - 2$);
+  $s = 0$ gives $\{0, v, 0, -v\}$ of size $3$ ($r = d - 3$);
+  $s = 2v$ gives $\{0, v, 2v, v\}$ of size $3$ ($r = d - 3$);
+  and each of the remaining $d - 3$ residues $s \notin \{0, v, 2v\}$ gives four distinct elements ($r = d - 4$).
+  Hence
+  \[
+    E_{\Z_d}(S_a) = (d - 2)^2 + 2(d - 3)^2 + (d - 3)(d - 4)^2 = d^3 - 8d^2 + 24d - 26.
+  \]
+  \item \emph{Subcase 2b ($2v = 0$, occurring iff $d$ is even and $a = d/2$).} Now $-v = v$ and $2v = 0$, so both $s = 0$ and $s = v$ yield $\{0, v\}$ of size $2$ ($r = d - 2$), while the remaining $d - 2$ residues give size $4$ ($r = d - 4$).
+  Hence
+  \[
+    E_{\Z_d}(S_{d/2}) = 2(d - 2)^2 + (d - 2)(d - 4)^2 = d^3 - 8d^2 + 24d - 24
+    = (d^3 - 8d^2 + 24d - 26) + 2.
+  \]
+\end{itemize}
+Summing Case~1 and all $d - 1$ shifts of Case~2 gives
+\begin{align*}
+  C_3^{\Z_d}(\Z_d \setminus \{0\})
+  &= (d - 1)(d^2 - 3d + 3) + (d - 1)(d^3 - 8d^2 + 24d - 26) + 2\cdot\mathbf{1}_{2 \mid d} \\
+  &= (d - 1)(d^3 - 7d^2 + 21d - 23) + 2\cdot\mathbf{1}_{2 \mid d}.
+\end{align*}
+Furthermore, $(d - 1)^4 - (d - 1)(d^3 - 7d^2 + 21d - 23) = (d - 1)(4d^2 - 18d + 22) = (d - 1)\bigl((2d - 5)^2 + 2d - 3\bigr) \ge 2 \cdot 4 = 8 > 2$ for every $d \ge 3$, establishing strict positivity of $M_2$ and the asymptotic expansion~\eqref{eq:complement-asymp}.
+
+\emph{Part (c).} The case $r = 1$ is trivial ($C_3^{\Z_p}(\{x\}) = 1$). For $2 \le r \le p - 1$, by translation invariance it suffices to fix $0 \in S$ and evaluate $C_3^{\Z_p}(S)$ over all $\binom{p-1}{r-1}$ subsets of $\Z_p$ containing $0$ for $p \in \{5, 7, 11\}$ (a total of $(2^4 - 2) + (2^6 - 2) + (2^{10} - 2) = 1098$ exact integer evaluations); in every case $C_3^{\Z_p}(S) \le C_3^{\Z_p}(I_r)$ with equality on intervals and their affine images (Figure~\ref{fig:octahedral-comp}(a)).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_octahedral_extremality_and_complement_decay.png}
+  \caption{\textbf{Octahedral interval extremality and exact complement magic decay.} (a) Exhaustive spectrum of $M_2(\ket{\Phi_S})$ across all subsets $S \subset \Z_{11}$ ($r = 2, \dots, 10$): cyclic intervals $I_r$ form the exact global minimum (capped below $\log_2 3$), while Sidon sets sit at the upper ceiling. (b) Exact complement magic $M_2(\ket{\Phi_{\Z_d \setminus \{0\}}})$ from~\eqref{eq:complement-poly} for $d = 3, \dots, 20$, highlighting exact $1$-bit points at $d \in \{3, 5\}$, the even-$d$ involution jump $+2$ (e.g.\ $\log_2(81/41)$ at $d = 4$), and convergence to the asymptotic $\frac{4}{d\ln 2}$ curve.}
+  \label{fig:octahedral-comp}
+\end{figure}
+
+\begin{remark}[Resolution of Flat-Spectrum Non-Divisor Decay]
+By Theorem~\ref{thm:u3-parabola}(a), the bipartite flat-spectrum state $\ket{\Psi_{d, d-1}^{\mathrm{flat}}} = \frac{1}{\sqrt{d-1}}\sum_{x=1}^{d-1}\ket{x, x}$ of non-divisor Schmidt rank $r = d - 1 \nmid d$ has exact non-local magic $M_2(\ket{\Psi_{d, d-1}^{\mathrm{flat}}}) = M_2(\ket{\Phi_{\Z_d \setminus \{0\}}})$.
+Theorem~\ref{thm:polynomials}(b) therefore proves that while $M_2 > 0$ strictly for every $d \ge 3$ (recovering the exact $1$-bit values at $d = 3, 5$), the flat-spectrum floor at rank $r = d - 1$ decays to zero at the exact rate $\frac{4}{d\ln 2}$, answering the $r = d - 1$ regime of Open Problem~8.3 in~\cite{eriksson2026conway}.
+\end{remark}
+
+\section{Formal Verification and Reproducibility}\label{sec:verif}
+
+Every algebraic identity and finite-dimensional claim in Theorems~\ref{thm:u3-parabola}--\ref{thm:polynomials} is independently certified at two complementary layers in the companion repository:
+\begin{enumerate}
+  \item \textbf{Standalone Zero-Import Lean~4.36.0 Formalization:} A 32-theorem Lean~4 module compiled with \texttt{-DwarningAsError=true} and zero imports proves the Zauner parabola completion, the exact $\frac{2(1-P)^2}{d-1}$ sharpening over $U^2 \le U^3$, the flat-phase and Boolean-phase barrier separations, the $n = 3$ $\mathrm{CCZ}$ saturation and $n = 4$ Walsh integrality obstruction, the discrete fourth-moment convexity lemma, the odd vs.\ characteristic-$2$ Sidon identities $r(3r-2)$ and $r(7r-6)$, the planar Singer $< \log_2(3/2)$ gap theorem, the closed-form octahedral interval induction $3C_3(I_r) = r^2(r^2+2)$, and the complement polynomial factorization and positivity for all $d \ge 3$. Axiom audits confirm zero \texttt{sorry} and zero \texttt{Classical.choice} across all 32 theorems.
+  \item \textbf{AST-Audited Zero-Float Exact-$\Q$ and Cyclotomic $\Z[\zeta_p]$ Suite:} Sixteen exact checks (plus 20 parametrized adversarial tests) independently verify the direct $O(d^4)$ cube sum against the Weyl--Heisenberg Parseval sum on $\Z_d$ and $\F_2^n$, Hoggar and Hesse SIC vertex saturation, exact Alltop saturation in $\Z[\zeta_p]$ ($p \in \{3, 5, 7, 11, 13\}$), exhaustive search over all $256$ Boolean functions on $\F_2^3$, exact $n = 4$ Walsh integer partitions, exhaustive Sidon and interval extremality in $\Z_5, \Z_7, \Z_{11}$ and $\F_2^3, \F_2^4$, planar Singer sets for $q \in \{2, 3, 4, 5, 7, 8\}$, octahedral intervals for $d \le 20$, and complements for $d \le 20$.
+\end{enumerate}
+
+\section{Open Problems}\label{sec:open}
+
+\begin{openproblem}[Universal Interval Extremality for $C_3^{\Z_p}(S)$]
+Theorem~\ref{thm:polynomials}(c) confirms exhaustively that cyclic intervals $I_r$ maximize the Gowers $U^3$ cube count $C_3^{\Z_p}(S)$---equivalently, minimize binary-support stabilizer magic $M_2(\ket{\Phi_S})$---over all $r$-element subsets of $\Z_p$ for $p \in \{5, 7, 11\}$.
+Does $C_3^{\Z_p}(S) \le C_3^{\Z_p}(I_r)$ hold for every prime $p$ and every $1 \le r \le p - 1$? (This is the $U^3$ analogue of the continuous Riesz--Sobolev rearrangement inequality on $\Z_p$.)
+\end{openproblem}
+
+\begin{openproblem}[Asymptotic Saturation of the Boolean-Phase Barrier for Odd $n \ge 5$]
+Theorem~\ref{thm:phase-barriers}(b)--(c) proves $\Xi_{2^n}(\ket{\psi_f}) \ge \frac{3\cdot 2^n - 2}{2^{2n}}$ for all Boolean phase states on $\F_2^n$, with exact saturation at $n = 3$ ($\ket{\mathrm{CCZ}}$) and a strict Walsh integrality obstruction for every even $n \ge 4$.
+For odd $n \ge 5$, does there exist any Boolean function $f : \F_2^n \to \F_2$ whose derivatives $D_a f$ are bent on $\F_2^n / \{0, a\} \cong \F_2^{n-1}$ for all $a \neq 0$ (which would saturate $\Xi_{2^n} = \frac{3\cdot 2^n - 2}{2^{2n}}$), or is $n = 3$ the unique dimension of exact Boolean-barrier saturation?
+\end{openproblem}
+
+\begin{openproblem}[Higher-Order Gowers $U^k$ Norms and Generalized R\'enyi / Clifford Hierarchy Magic]
+Theorem~\ref{thm:u3-parabola} identifies $2$-R\'enyi stabilizer magic $M_2$ identically with the Gowers $U^3$ norm, reflecting the quadratic-phase characterization of the second level of the Clifford hierarchy.
+What operational quantum magic monotone for the $k$-th level of the Clifford hierarchy corresponds to $\norm{\psi}_{U^{k+1}(G)}^{2^{k+1}}$ ($k \ge 3$), and does it admit an exact stability parabola generalizing~\eqref{eq:zauner-parabola}?
+\end{openproblem}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
